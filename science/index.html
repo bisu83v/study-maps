@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중1부터 고3까지 과학 개념 지도</title>
+<meta name="claude:search" content="중학교 1학년부터 고등학교 3학년까지 2022 개정 교육과정 과학 단원과 핵심 개념을 한 장에 담은 마인드맵 포스터. 물리, 화학, 생명, 지구와 우주, 과학과 사회 다섯 갈래로 뻗으며, 단원을 누르면 선수·후속 단원 연결이 강조된다. 2028 수능 과학탐구 범위인 통합과학1·2를 강조하고 검색, 확대·이동을 지원하는 과학 로드맵, 개념 계통도.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1411);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5d6470,#9aa3b2);
+--line:light-dark(#e3e5ea,#252b28);--card:light-dark(#f2f4f3,#18201c);--pill:light-dark(#ffffff,#19211d);
+--hero:light-dark(#0b6b57,#0a4a3d);--csat:light-dark(#e2323b,#ff5961);
+--P:light-dark(#2f62d9,#6f97ff);--C:light-dark(#c2410c,#ff8a4c);--L:light-dark(#178a3e,#4fd07a);--E:light-dark(#7a46cf,#ae87ff);--X:light-dark(#5b6470,#a3acb8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fff}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;padding-block:22px 20px}
+h1{font-weight:900;font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em}
+header p{margin:8px 0 0;opacity:.9;max-width:62ch}
+.stats{display:flex;gap:24px}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1}
+.stats span{font-size:13px;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,input{font:inherit;color:inherit}
+.seg button,.tool button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--pill);border-radius:999px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.cs[aria-pressed=true]{background:var(--csat);border-color:var(--csat);color:#fff}
+button:focus-visible,input:focus-visible,g[tabindex]:focus-visible{outline:3px solid var(--csat);outline-offset:2px}
+.tool{display:flex;gap:6px;margin-left:auto;align-items:center}
+.tool button{width:40px;padding:0}
+#q{height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--pill);font-size:16px;width:190px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-bottom:1px solid var(--line)}
+#mapbox{position:relative;height:min(80vh,860px);min-height:460px;touch-action:none;cursor:grab}
+#mapbox.drag{cursor:grabbing}
+svg#map{width:100%;height:100%;display:block;user-select:none}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:6px 10px;border-radius:10px;pointer-events:none}
+.legend i{display:inline-block;width:26px;height:15px;border-radius:4px;vertical-align:-3px;margin-right:5px}
+aside{border-left:1px solid var(--line);padding:18px;overflow:auto;max-height:min(80vh,860px)}
+aside h2{font-size:24px;line-height:1.15;margin:4px 0 6px;font-weight:900}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--card)}
+.tag.cs{background:var(--csat);color:#fff}
+aside ul{padding-left:18px;margin:8px 0 14px}
+aside h3{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--pill);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px}
+.hint{color:var(--mute);font-size:14px}
+section{padding-block:34px}
+h2.sec{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.road{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.row>b{font-size:18px;font-weight:900}
+.row>div{display:flex;flex-wrap:wrap;gap:8px}
+.cour{border-radius:10px;padding:10px 14px;background:var(--card);font-weight:700;font-size:15px;border:2px solid transparent}
+.cour small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cour.cs{background:var(--csat);color:#fff}.cour.cs small{color:#ffe0e1}
+.cour.el{background:transparent;border:2px dashed var(--line)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.notes div{border-top:3px solid var(--ink);padding-top:10px}
+.notes h3{margin:0 0 4px;font-size:17px}
+.notes p{margin:0;color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:13px;padding-block:20px 40px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}.tool{margin-left:0}#q{width:150px}#mapbox{height:70vh}}
+@media(prefers-reduced-motion:no-preference){svg#map .n,svg#map path{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <a href="../" style="color:#fff;opacity:.85;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:10px">← 과목 지도 모음 · 공부법 가이드</a>
+    <h1>중1부터 고3까지,<br>과학 개념 지도</h1>
+    <p>2022 개정 교육과정 기준 · 물리, 화학, 생명, 지구와 우주, 과학과 사회 다섯 갈래로 중학교 과학이 통합과학과 선택 과목으로 이어지는 길을 한 장에 담았습니다. 단원을 누르면 선수·후속 단원이 함께 켜집니다.</p>
+  </div>
+  <div class="stats"><div><b id="nU">–</b><span>단원·과목</span></div><div><b id="nC">–</b><span>핵심 개념</span></div><div><b>2</b><span>2028 수능 과목</span></div></div>
+</div></header>
+
+<div class="wrap bar">
+  <div class="seg" id="seg">
+    <button data-m="all" aria-pressed="true">전체</button>
+    <button data-m="mid" aria-pressed="false">중학교</button>
+    <button data-m="csat" class="cs" aria-pressed="false">수능 범위(통합과학)</button>
+    <button data-m="csatpre" class="cs" aria-pressed="false">수능 + 선수 단원</button>
+    <button data-m="gen" aria-pressed="false">일반선택</button>
+    <button data-m="elec" aria-pressed="false">진로선택</button>
+  </div>
+  <div class="tool">
+    <input id="q" type="search" placeholder="개념 검색 (예: 판 구조론)" aria-label="개념 검색">
+    <button id="exp" title="개념 모두 펼치기/접기" aria-label="개념 모두 펼치기" aria-pressed="false">⇔</button>
+    <button id="zin" aria-label="확대">+</button>
+    <button id="zout" aria-label="축소">−</button>
+    <button id="fit" aria-label="전체 보기">⤢</button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="mapbox">
+    <svg id="map" role="img" aria-label="과학 개념 마인드맵: 가운데 과학에서 다섯 갈래로 뻗어 중1부터 고3 과목 단원과 핵심 개념이 학년 순으로 이어진다"></svg>
+    <div class="legend">
+      <span><i style="border:1.5px solid var(--mute)"></i>중학교</span>
+      <span><i style="background:var(--csat)"></i>2028 수능(통합과학)</span>
+      <span><i style="background:var(--card);border:1.5px solid var(--mute)"></i>일반선택</span>
+      <span><i style="border:1.5px dashed var(--mute)"></i>진로선택</span>
+    </div>
+  </div>
+  <aside id="side" aria-live="polite">
+    <span class="tag">사용법</span>
+    <h2>단원을 눌러 보세요</h2>
+    <p class="hint">단원을 누르면 핵심 개념이 펼쳐지고, 먼저 배워야 할 단원과 이어서 배울 단원이 점선 화살표로 연결됩니다. 끌어서 이동하고, 휠이나 + − 버튼으로 확대합니다.</p>
+    <h3>추천 보기</h3>
+    <div class="chips">
+      <button data-go="p7">발전기까지 가는 길</button>
+      <button data-go="l6">세포에서 유전자 발현까지</button>
+      <button data-go="e8">기후변화는 어디서 배울까?</button>
+    </div>
+  </aside>
+</div>
+
+<section class="wrap">
+  <h2 class="sec">2028 수능 과학은 고1 통합과학 한 과목에서 나온다</h2>
+  <p class="lead">2028학년도 수능부터 탐구 영역은 선택과목 없이 통합사회와 통합과학을 모두 봅니다. 물리학·화학·생명과학·지구과학 같은 선택 과목은 수능 범위가 아니지만, 내신과 진로, 대학이 요구하는 권장 과목으로 중요합니다.</p>
+  <div class="road" id="road"></div>
+  <div class="notes">
+    <div><h3>적용 시기</h3><p>2022 개정 교육과정은 2025년 중1·고1부터 적용(중2 2026년, 중3 2027년). 2025년 고1이 치르는 2028학년도 수능부터 통합과학이 출제됩니다.</p></div>
+    <div><h3>중학교 단원 배치</h3><p>중학교 과학은 중1 7단원, 중2 8단원, 중3 8단원입니다. 단원 순서와 소단원 구성은 교과서 출판사마다 조금씩 다릅니다.</p></div>
+    <div><h3>선택 과목은 큰 주제만</h3><p>고2·고3 일반선택과 진로선택 과목은 과목 하나를 한 칸으로 묶고 큰 주제만 적었습니다. 학교 개설 과목과 교과서 목차로 확인하세요.</p></div>
+  </div>
+</section>
+<footer class="wrap">교육부 2022 개정 과학과 교육과정과 2028학년도 수능 개편안을 바탕으로 정리. 세부 개념 이름은 교과서별 표현과 다를 수 있습니다.</footer>
+
+<script>
+{
+const C={m1:['중1','mid','중학교 1학년'],m2:['중2','mid','중학교 2학년'],m3:['중3','mid','중학교 3학년'],t1:['통합1','csat','통합과학1 (고1 공통)'],t2:['통합2','csat','통합과학2 (고1 공통)'],gp:['물리','gen','물리학 (일반선택)'],gc:['화학','gen','화학 (일반선택)'],gl:['생명','gen','생명과학 (일반선택)'],ge:['지구','gen','지구과학 (일반선택)'],ev:['진로','elec','진로선택 과목']};
+const S=[
+{k:'P',n:'물리',d:'힘 · 에너지 · 전자기',side:1,u:[
+['p1','m1','열','온도와 입자 운동|전도·대류·복사|열평형|비열|열팽창',''],
+['p2','m1','힘의 작용','힘의 표현과 평형|중력과 탄성력|마찰력|부력',''],
+['p3','m2','빛과 파동','빛의 합성과 색|거울과 렌즈의 상|파동의 종류와 성질|소리의 3요소',''],
+['p4','m2','전기와 자기','전기의 발생과 정전기 유도|전류·전압·저항|직렬·병렬 연결|전기 에너지와 전력|전류의 자기 작용',''],
+['p5','m3','운동과 에너지','속력|등속 운동과 자유 낙하|일과 에너지|역학적 에너지 보존','p2'],
+['p6','t1','역학적 시스템','중력과 자유 낙하|운동량과 충격량|충돌과 안전장치','p5'],
+['p7','t2','에너지 전환과 발전','에너지 보존과 효율|전자기 유도와 발전기|전력 수송|태양 에너지와 핵융합|신재생 에너지','p4 p5'],
+['p8','gp','물리학','뉴턴 운동 법칙과 운동량|에너지와 열|전기장과 자기장|전자기 유도|파동의 성질과 빛|빛과 물질의 이중성','p6 p7 p3'],
+['p9','ev','역학과 에너지','평면 운동과 포물선 운동|원운동과 케플러 법칙|단진동|열역학 과정과 열기관','p8'],
+['p10','ev','전자기와 양자','전기장과 축전기|자기장과 전자기 유도|교류와 전자기파|빛의 입자성과 파동성|반도체와 양자 현상','p8']]},
+{k:'C',n:'화학',d:'물질 · 결합 · 반응',side:1,u:[
+['c1','m1','물질의 상태 변화','입자 운동과 확산·증발|물질의 세 가지 상태|상태 변화와 입자 배열|상태 변화와 열에너지',''],
+['c2','m1','기체의 성질','기체의 압력|압력과 부피(보일 법칙)|온도와 부피(샤를 법칙)','c1'],
+['c3','m2','물질의 특성','순물질과 혼합물|밀도와 용해도|끓는점과 녹는점|혼합물의 분리','c1'],
+['c4','m2','물질의 구성','원소와 원소 기호|원자와 분자|이온과 이온의 확인','c3'],
+['c5','m3','화학 반응의 규칙성','물리 변화와 화학 변화|화학 반응식|질량 보존·일정 성분비 법칙|기체 반응 법칙|발열 반응과 흡열 반응','c4'],
+['c6','t1','원소의 생성과 주기율','빅뱅과 가벼운 원소|별의 진화와 무거운 원소|주기율표|알칼리 금속과 할로젠','c4'],
+['c7','t1','화학 결합과 물질의 성질','이온 결합|공유 결합|지각과 생명체의 구성 물질|물질의 성질과 신소재','c6'],
+['c8','t2','산화와 환원','산소·전자 이동과 산화 환원|광합성·호흡·연소|철의 제련','c5 c7'],
+['c9','t2','산·염기와 중화 반응','산과 염기의 성질|지시약과 pH|중화 반응과 열','c4'],
+['c10','gc','화학','몰과 화학 반응식|용액의 농도|원자 구조와 전자 배치|원소의 주기적 성질|화학 결합과 분자 구조|화학 평형|산·염기와 산화 환원','c8 c9'],
+['c11','ev','물질과 에너지','물질의 상태와 분자 사이 힘|용액과 총괄성|반응 엔탈피와 헤스 법칙|화학 평형과 평형 이동','c10'],
+['c12','ev','화학 반응의 세계','산·염기 평형과 완충 용액|산화 환원과 전기 화학|반응 속도|촉매','c10']]},
+{k:'X',n:'과학과 사회',d:'탐구 · 기술 · 안전',side:1,u:[
+['x1','m1','과학과 인류의 지속가능한 삶','과학의 발전과 인류 문명|과학적 탐구 방법|지속가능한 삶',''],
+['x2','m3','재해·재난과 안전','자연재해와 사회재난|재해 대응과 안전 수칙',''],
+['x3','m3','과학과 나의 미래','과학기술과 직업|미래 사회와 진로','x1'],
+['x4','t1','과학의 기초','시간과 공간의 규모|기본량과 단위|측정과 어림|정보와 디지털 신호','x1'],
+['x5','t2','과학과 미래 사회','감염병과 빅데이터|인공지능·로봇 등 첨단 기술|과학기술의 윤리와 책임','x4 x3']]},
+{k:'L',n:'생명',d:'세포 · 몸 · 유전 · 생태',side:-1,u:[
+['l1','m1','생물의 구성과 다양성','세포·조직·기관·개체|생물의 분류|생물 다양성과 보전',''],
+['l2','m2','식물과 에너지','광합성의 장소와 조건|증산 작용|식물의 호흡|양분의 이동과 저장','l1'],
+['l3','m2','동물과 에너지','소화|순환(심장·혈관·혈액)|호흡|배설|세포 호흡과 에너지','l1'],
+['l4','m3','자극과 반응','감각 기관|신경계|호르몬과 항상성','l3'],
+['l5','m3','생식과 유전','체세포 분열과 감수 분열|발생|멘델의 유전 원리|사람의 유전','l1'],
+['l6','t1','생명 시스템','세포의 구조와 세포막|물질대사와 효소|DNA·유전자·단백질|유전자 발현(전사·번역)','l3 l5 c7'],
+['l7','t2','진화와 생물다양성','지질 시대의 생물|변이와 자연선택|생물다양성 보전','l1 l5'],
+['l8','t2','생태계와 환경','생태계 구성 요소|먹이 관계와 생태 피라미드|생태계 평형|에너지 흐름과 물질 순환','l7 l2'],
+['l9','gl','생명과학','생명 시스템의 구성|세포와 물질대사|신경·호르몬과 항상성|방어 작용(면역)|염색체와 유전|사람의 유전 형질|돌연변이','l6 l4'],
+['l10','ev','세포와 물질대사','세포의 구조와 기능|세포막을 통한 물질 수송|효소|세포 호흡|광합성','l9'],
+['l11','ev','생물의 유전','유전자 발현과 조절|발생과 유전자|진화의 증거와 기작|생명공학 기술','l9']]},
+{k:'E',n:'지구와 우주',d:'지권 · 대기 · 해양 · 천체',side:-1,u:[
+['e1','m1','태양계','지구와 달의 크기|달의 위상과 일식·월식|태양계 행성|태양 활동',''],
+['e2','m2','지권의 변화','지구계|광물과 암석|암석의 순환|지진·화산과 판',''],
+['e3','m2','별과 우주','연주 시차와 별의 거리|별의 밝기와 등급|별의 색과 표면 온도|우리은하와 우주 팽창','e1'],
+['e4','m3','날씨와 기후변화','기권의 층상 구조|복사 평형과 온실 효과|구름과 강수|기압과 바람|기단과 전선|기후변화',''],
+['e5','m3','수권과 해수의 순환','수권의 분포|해수의 온도와 염분|해류와 조석','e4'],
+['e6','t1','지구시스템과 판 구조론','지구시스템의 구성 요소|물질 순환과 에너지 흐름|판 구조론|지진·화산과 판 경계','e2'],
+['e7','t2','지질 시대와 대멸종','화석과 지층|지질 시대의 구분|대멸종과 생물다양성','e6'],
+['e8','t2','기후변화와 지구 환경','지구 온난화|엘니뇨와 라니냐|대기 대순환과 사막화|탄소 중립','e4 e5'],
+['e9','ge','지구과학','판 구조론과 대륙 이동|지층과 지질 연대|대기와 해양의 상호작용|해양 순환과 기후|별의 물리량과 진화|외계 행성계|우주의 구조와 진화','e6 e8 e3'],
+['e10','ev','지구시스템과학','지구의 형성과 진화|대기와 해양의 운동|기후 시스템|지구 자원','e9'],
+['e11','ev','행성우주과학','천체 관측|태양계 천체|별과 은하|우주론','e9']]}];
+
+const U={},post={};
+S.forEach(s=>s.u=s.u.map(([id,c,t,cs,p])=>{const o={id,c,t,cs:cs.split('|'),pre:p?p.split(' '):[],s};U[id]=o;return o}));
+Object.values(U).forEach(u=>u.pre.forEach(p=>(post[p]??=[]).push(u.id)));
+document.getElementById('nU').textContent=Object.keys(U).length;
+document.getElementById('nC').textContent=Object.values(U).reduce((a,u)=>a+u.cs.length,0);
+
+const walk=(id,map,set)=>{(map(id)||[]).forEach(x=>{if(!set.has(x)){set.add(x);walk(x,map,set)}});return set};
+const anc=id=>walk(id,i=>U[i].pre,new Set());
+const des=id=>walk(id,i=>post[i],new Set());
+const tier=u=>C[u.c][1];
+
+let mode='all',sel=null,allOpen=false,q='';const opened=new Set();
+const svg=document.getElementById('map'),box=document.getElementById('mapbox'),side=document.getElementById('side');
+const L={r:58,sx:190,sw:150,ux:390,uw:270,cx:710,uh:34,ch:21,gap:30};
+
+function focusSet(){
+  if(mode==='all')return null;
+  const f=new Set(),all=Object.values(U);
+  if(mode==='csat'||mode==='csatpre')all.filter(u=>tier(u)==='csat').forEach(u=>{f.add(u.id);if(mode==='csatpre')anc(u.id).forEach(x=>f.add(x))});
+  else all.filter(u=>tier(u)===mode).forEach(u=>f.add(u.id));
+  return f;
+}
+const match=u=>q&&(u.t.includes(q)||u.cs.some(c=>c.includes(q)));
+
+function draw(){
+  const ff=focusSet(),chain=sel?new Set([sel,...anc(sel),...des(sel)]):null;
+  const hit=q?new Set(Object.values(U).filter(match).map(u=>u.id)):null;
+  const lit=id=>(chain?chain.has(id):true)&&(ff?ff.has(id):true)&&(hit?hit.has(id):true);
+  const isOpen=u=>allOpen||opened.has(u.id)||(hit&&hit.has(u.id));
+  let out='',edges='';
+  for(const sd of[1,-1]){
+    const ss=S.filter(s=>s.side===sd);
+    let tot=0;ss.forEach(s=>{s.u.forEach(u=>{u.n=isOpen(u)?u.cs.length:0;u.h=Math.max(L.uh,u.n*L.ch)+8;tot+=u.h});tot+=L.gap});tot-=L.gap;
+    let y=-tot/2;
+    ss.forEach(s=>{
+      s.u.forEach(u=>{u.y=y+u.h/2;y+=u.h});
+      s.y=(s.u[0].y+s.u[s.u.length-1].y)/2;y+=L.gap;
+      const col=`var(--${s.k})`,sx=sd*L.sx,so=sd*(L.sx+L.sw),sl=s.u.some(u=>lit(u.id));
+      edges+=`<path d="M${sd*L.r},0 C${sd*L.sx*.6},0 ${sd*L.sx*.4},${s.y} ${sx},${s.y}" stroke="${col}" stroke-width="5" fill="none" opacity="${sl?1:.2}"/>`;
+      out+=`<g class="n" opacity="${sl?1:.25}"><rect x="${sd>0?sx:so}" y="${s.y-24}" width="${L.sw}" height="48" rx="24" fill="${col}"/><text x="${sx+sd*L.sw/2}" y="${s.y-2}" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">${s.n}</text><text x="${sx+sd*L.sw/2}" y="${s.y+15}" text-anchor="middle" fill="#fff" font-size="11" opacity=".9">${s.d}</text></g>`;
+      s.u.forEach(u=>{
+        const on=lit(u.id),ux0=sd>0?L.ux:-L.ux-L.uw,t=tier(u);
+        edges+=`<path d="M${so},${s.y} C${sd*(L.sx+L.sw+60)},${s.y} ${sd*(L.ux-60)},${u.y} ${sd*L.ux},${u.y}" stroke="${col}" stroke-width="2.2" fill="none" opacity="${on?.9:.15}"/>`;
+        const bf=t==='csat'?'var(--csat)':t==='gen'?'var(--card)':'none',bt=t==='csat'?'#fff':'var(--ink)',dash=t==='elec'?' stroke-dasharray="4 3"':'';
+        const sw=u.id===sel?3:1.3,sc=u.id===sel?'var(--csat)':col;
+        out+=`<g class="n" tabindex="0" role="button" data-u="${u.id}" opacity="${on?1:.2}" style="cursor:pointer"><rect x="${ux0}" y="${u.y-15}" width="${L.uw}" height="30" rx="8" fill="var(--pill)" stroke="${sc}" stroke-width="${sw}"/><rect x="${ux0+5}" y="${u.y-10}" width="48" height="20" rx="5" fill="${bf}" stroke="${t==='csat'?'none':'var(--mute)'}"${dash}/><text x="${ux0+29}" y="${u.y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${bt}">${C[u.c][0]}</text><text x="${ux0+62}" y="${u.y+5}" font-size="14" font-weight="${t==='csat'?700:500}" fill="var(--ink)">${u.t}</text><text x="${ux0+L.uw-10}" y="${u.y+5}" text-anchor="end" font-size="13" fill="var(--mute)">${u.n?'−':'+'}</text></g>`;
+        if(u.n){const x0=sd*(L.ux+L.uw),cx=sd*L.cx;
+          u.cs.forEach((c,i)=>{const cy=u.y-(u.n-1)*L.ch/2+i*L.ch,h=q&&c.includes(q);
+            edges+=`<path d="M${x0},${u.y} C${x0+sd*40},${u.y} ${cx-sd*50},${cy} ${cx-sd*6},${cy}" stroke="${col}" stroke-width="1.2" fill="none" opacity="${on?.6:.12}"/>`;
+            out+=`<g class="n" opacity="${on?1:.2}"><circle cx="${cx}" cy="${cy}" r="3.5" fill="${col}"/><text x="${cx+sd*9}" y="${cy+4.5}" font-size="13" text-anchor="${sd>0?'start':'end'}" fill="${h?'var(--csat)':'var(--ink)'}" font-weight="${h?700:400}">${c}</text></g>`})}
+      });
+    });
+  }
+  let cross='';
+  if(sel){[...chain].forEach(id=>U[id].pre.forEach(p=>{
+    if(!chain.has(p))return;const a=U[p],b=U[id],sa=a.s.side,sb=b.s.side,ax=sa*(L.ux-2),bx=sb*(L.ux-2);
+    const k=sa*(L.ux-110-Math.min(60,Math.abs(a.y-b.y)/8));
+    cross+=`<path d="M${ax},${a.y} C${sa===sb?k:sa*(L.ux-160)},${a.y} ${sa===sb?k:sb*(L.ux-160)},${b.y} ${bx},${b.y}" stroke="var(--csat)" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"/>`}))}
+  svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--csat)"/></marker></defs>`+edges+cross+out+
+   `<g><circle r="${L.r}" fill="var(--ink)"/><text y="2" text-anchor="middle" fill="var(--bg)" font-size="24" font-weight="900">과학</text><text y="22" text-anchor="middle" fill="var(--bg)" font-size="11">중1 → 고3</text></g>`;
+  view();
+}
+
+let vb=null;
+function bounds(){const ys=Object.values(U).flatMap(u=>[u.y-u.h/2,u.y+u.h/2]);const anyOpen=Object.values(U).some(u=>u.n);const w=anyOpen?L.cx+230:L.ux+L.uw+20;return{x:-w,y:Math.min(...ys)-20,w:2*w,h:Math.max(...ys)-Math.min(...ys)+40}}
+function fit(){vb=bounds();view()}
+function view(){if(!vb)vb=bounds();svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function scale(){return Math.max(vb.w/svg.clientWidth,vb.h/svg.clientHeight)}
+function zoom(f,px,py){const r=svg.getBoundingClientRect(),s=scale();px??=r.width/2;py??=r.height/2;
+  const cx=vb.x+vb.w/2+(px-r.width/2)*s,cy=vb.y+vb.h/2+(py-r.height/2)*s;
+  vb={x:cx-(cx-vb.x)*f,y:cy-(cy-vb.y)*f,w:vb.w*f,h:vb.h*f};view()}
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let dr=null,moved=false;
+svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+window.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;box.classList.add('drag')}if(moved){const s=scale();vb.x=dr.vx-dx*s;vb.y=dr.vy-dy*s;view()}});
+window.addEventListener('pointerup',()=>{dr=null;box.classList.remove('drag')});
+document.getElementById('zin').onclick=()=>zoom(1/1.3);
+document.getElementById('zout').onclick=()=>zoom(1.3);
+document.getElementById('fit').onclick=fit;
+
+function pick(id){if(sel===id){sel=null;opened.delete(id)}else{sel=id;opened.add(id)}panel();draw()}
+svg.addEventListener('click',e=>{if(moved)return;const g=e.target.closest('[data-u]');if(g)pick(g.dataset.u);else if(sel){sel=null;panel();draw()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.u)}});
+
+const intro=side.innerHTML;
+const chip=id=>`<button data-go="${id}">${C[U[id].c][0]} · ${U[id].t}</button>`;
+function panel(){
+  if(!sel){side.innerHTML=intro;return}
+  const u=U[sel],t=tier(u),a=anc(sel).size,d=des(sel).size;
+  side.innerHTML=`<span class="tag ${t==='csat'?'cs':''}">${C[u.c][2]}${t==='csat'?' · 수능':''}</span><h2>${u.t}</h2><span class="hint">${u.s.n} 갈래</span>
+  <h3>핵심 개념</h3><ul>${u.cs.map(c=>`<li>${c}</li>`).join('')}</ul>
+  <h3>바로 앞 단원 (선수)</h3><div class="chips">${u.pre.map(chip).join('')||'<span class="hint">이 갈래의 출발점</span>'}</div>
+  <h3>바로 이어지는 단원 (후속)</h3><div class="chips">${(post[sel]||[]).map(chip).join('')||'<span class="hint">이 갈래의 끝</span>'}</div>
+  <p class="hint" style="margin-top:16px">연결된 단원 전체: 앞쪽 ${a}개, 뒤쪽 ${d}개</p>`;
+}
+side.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sel=null;pick(b.dataset.go)}});
+
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const ex=document.getElementById('exp');
+ex.onclick=()=>{allOpen=!allOpen;ex.setAttribute('aria-pressed',allOpen);ex.setAttribute('aria-label',allOpen?'개념 모두 접기':'개념 모두 펼치기');draw();fit()};
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+
+const R=[
+['중1','',[['중학교 과학 1','과학과 인류의 지속가능한 삶 · 생물의 구성과 다양성 · 열 · 물질의 상태 변화 · 힘의 작용 · 기체의 성질 · 태양계']]],
+['중2','',[['중학교 과학 2','물질의 특성 · 지권의 변화 · 빛과 파동 · 물질의 구성 · 식물과 에너지 · 동물과 에너지 · 전기와 자기 · 별과 우주']]],
+['중3','',[['중학교 과학 3','화학 반응의 규칙성 · 날씨와 기후변화 · 수권과 해수의 순환 · 운동과 에너지 · 자극과 반응 · 생식과 유전 · 재해·재난과 안전 · 과학과 나의 미래']]],
+['고1','cs',[['통합과학1 · 수능','과학의 기초 · 물질과 규칙성 · 시스템과 상호작용'],['통합과학2 · 수능','변화와 다양성 · 환경과 에너지 · 과학과 미래 사회']]],
+['고1','',[['과학탐구실험1·2','탐구 활동 중심 공통 과목, 수능 제외']]],
+['고2~3','',[['물리학','힘과 에너지 · 전기와 자기 · 빛과 물질'],['화학','화학의 언어 · 물질의 구조와 성질 · 화학 평형과 반응'],['생명과학','생명 시스템 · 항상성 · 유전'],['지구과학','지구의 변동 · 대기와 해양 · 우주']]],
+['고2~3','el',[['진로선택','역학과 에너지 · 전자기와 양자 · 물질과 에너지 · 화학 반응의 세계 · 세포와 물질대사 · 생물의 유전 · 지구시스템과학 · 행성우주과학'],['융합선택','과학의 역사와 문화 · 기후변화와 환경생태 · 융합과학 탐구']]]];
+document.getElementById('road').innerHTML=R.map(([g,k,cs])=>`<div class="row"><b>${g}</b><div>${cs.map(([n,d])=>`<div class="cour ${k}">${n}<small>${d}</small></div>`).join('')}</div></div>`).join('');
+
+draw();fit();
+new ResizeObserver(()=>view()).observe(svg);
+}
+</script>
+</body>
+</html>

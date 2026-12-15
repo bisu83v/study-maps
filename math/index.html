@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중1부터 수능까지 수학 개념 지도</title>
+<meta name="claude:search" content="중학교 1학년부터 고등학교 3학년까지 2022 개정 교육과정 수학 단원과 핵심 개념을 한 장에 담은 마인드맵 포스터. 수와 식, 함수와 미적분, 도형과 기하, 확률과 통계 네 갈래로 뻗으며, 단원을 누르면 선수·후속 단원 연결이 강조된다. 2028 수능 범위(대수, 미적분Ⅰ, 확률과 통계) 강조, 검색, 확대·이동을 지원하는 수학 로드맵, 개념 계통도.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101318);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5d6470,#9aa3b2);
+--line:light-dark(#e3e5ea,#262b34);--card:light-dark(#f4f5f7,#181c23);--pill:light-dark(#ffffff,#1b2029);
+--hero:light-dark(#1d43b8,#16307f);--csat:light-dark(#e2323b,#ff5961);
+--A:light-dark(#2f62d9,#6f97ff);--B:light-dark(#7a46cf,#ae87ff);--G:light-dark(#0f8a77,#3cc8b0);--S:light-dark(#cf6f00,#ffa338)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fff}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;padding-block:22px 20px}
+h1{font-weight:900;font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em}
+header p{margin:8px 0 0;opacity:.88;max-width:62ch}
+.stats{display:flex;gap:24px}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1}
+.stats span{font-size:13px;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,input{font:inherit;color:inherit}
+.seg button,.tool button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--pill);border-radius:999px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.cs[aria-pressed=true]{background:var(--csat);border-color:var(--csat);color:#fff}
+button:focus-visible,input:focus-visible,g[tabindex]:focus-visible{outline:3px solid var(--csat);outline-offset:2px}
+.tool{display:flex;gap:6px;margin-left:auto;align-items:center}
+.tool button{width:40px;padding:0}
+#q{height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--pill);font-size:16px;width:190px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0;border-bottom:1px solid var(--line)}
+#mapbox{position:relative;height:min(80vh,860px);min-height:460px;background:var(--bg);touch-action:none;cursor:grab}
+#mapbox.drag{cursor:grabbing}
+svg#map{width:100%;height:100%;display:block;user-select:none}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:6px 10px;border-radius:10px;pointer-events:none}
+.legend i{display:inline-block;width:26px;height:15px;border-radius:4px;vertical-align:-3px;margin-right:5px}
+aside{border-left:1px solid var(--line);padding:18px;overflow:auto;max-height:min(80vh,860px)}
+aside h2{font-size:24px;line-height:1.15;margin:4px 0 6px;font-weight:900}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--card)}
+.tag.cs{background:var(--csat);color:#fff}
+aside ul{padding-left:18px;margin:8px 0 14px}
+aside h3{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--pill);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px}
+.hint{color:var(--mute);font-size:14px}
+section{padding-block:34px}
+h2.sec{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.road{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.row>b{font-size:18px;font-weight:900}
+.row>div{display:flex;flex-wrap:wrap;gap:8px}
+.cour{border-radius:10px;padding:10px 14px;background:var(--card);font-weight:700;font-size:15px;border:2px solid transparent}
+.cour small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cour.cs{background:var(--csat);color:#fff}.cour.cs small{color:#ffe0e1}
+.cour.el{background:transparent;border:2px dashed var(--line)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.notes div{border-top:3px solid var(--ink);padding-top:10px}
+.notes h3{margin:0 0 4px;font-size:17px}
+.notes p{margin:0;color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:13px;padding-block:20px 40px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}.tool{margin-left:0}#q{width:150px}#mapbox{height:70vh}}
+@media(prefers-reduced-motion:no-preference){svg#map .n,svg#map path{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <a href="../" style="color:#fff;opacity:.85;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:10px">← 과목 지도 모음 · 공부법 가이드</a>
+    <h1>중1부터 수능까지,<br>수학 개념 지도</h1>
+    <p>2022 개정 교육과정 기준 · 네 갈래(수와 식, 함수와 미적분, 도형과 기하, 확률과 통계)로 중학교 단원이 고등학교 과목으로 이어지는 길을 한 장에 담았습니다. 단원을 누르면 그 단원의 선수·후속 단원이 함께 켜집니다.</p>
+  </div>
+  <div class="stats"><div><b id="nU">–</b><span>단원</span></div><div><b id="nC">–</b><span>핵심 개념</span></div><div><b>3</b><span>2028 수능 과목</span></div></div>
+</div></header>
+
+<div class="wrap bar">
+  <div class="seg" id="seg">
+    <button data-m="all" aria-pressed="true">전체</button>
+    <button data-m="mid" aria-pressed="false">중학교</button>
+    <button data-m="com" aria-pressed="false">고1 공통수학</button>
+    <button data-m="csat" class="cs" aria-pressed="false">수능 범위</button>
+    <button data-m="csatpre" class="cs" aria-pressed="false">수능 + 선수 단원</button>
+    <button data-m="elec" aria-pressed="false">진로선택</button>
+  </div>
+  <div class="tool">
+    <input id="q" type="search" placeholder="개념 검색 (예: 판별식)" aria-label="개념 검색">
+    <button id="exp" title="개념 모두 펼치기/접기" aria-label="개념 모두 펼치기" aria-pressed="false">⇔</button>
+    <button id="zin" aria-label="확대">+</button>
+    <button id="zout" aria-label="축소">−</button>
+    <button id="fit" aria-label="전체 보기">⤢</button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="mapbox">
+    <svg id="map" role="img" aria-label="수학 개념 마인드맵: 가운데 수학에서 네 갈래로 뻗어 중1부터 고3 과목 단원과 핵심 개념이 학년 순으로 이어진다"></svg>
+    <div class="legend">
+      <span><i style="border:1.5px solid var(--mute)"></i>중학교</span>
+      <span><i style="background:var(--card);border:1.5px solid var(--mute)"></i>고1 공통수학</span>
+      <span><i style="background:var(--csat)"></i>2028 수능</span>
+      <span><i style="border:1.5px dashed var(--mute)"></i>진로선택(수능 제외)</span>
+    </div>
+  </div>
+  <aside id="side" aria-live="polite">
+    <span class="tag">사용법</span>
+    <h2>단원을 눌러 보세요</h2>
+    <p class="hint">단원을 누르면 핵심 개념이 펼쳐지고, 먼저 배워야 할 단원과 이어서 배울 단원이 점선 화살표로 연결됩니다. 끌어서 이동하고, 휠이나 + − 버튼으로 확대합니다.</p>
+    <h3>추천 보기</h3>
+    <div class="chips">
+      <button data-go="ps8">통계는 어디서 시작될까?</button>
+      <button data-go="b11">적분까지 가는 길</button>
+      <button data-go="b8">삼각함수의 뿌리</button>
+    </div>
+  </aside>
+</div>
+
+<section class="wrap">
+  <h2 class="sec">학년별로 보면, 수능은 고2·고3 세 과목에서 나온다</h2>
+  <p class="lead">2028학년도 수능부터 수학은 선택과목 없이 대수, 미적분Ⅰ, 확률과 통계를 모두 같은 문제로 봅니다. 미적분Ⅱ와 기하는 진로선택 과목으로 남지만 수능 범위에서는 빠집니다. 공통수학1·2는 직접 출제 범위는 아니지만 세 과목 모두의 토대입니다.</p>
+  <div class="road" id="road"></div>
+  <div class="notes">
+    <div><h3>적용 시기</h3><p>2022 개정 교육과정은 2025년 중1·고1부터 적용(중2 2026년, 중3 2027년). 2025년 고1이 치르는 2028학년도 수능부터 새 범위가 적용됩니다.</p></div>
+    <div><h3>중학교 단원 배치</h3><p>중학교는 1~3학년군으로 성취기준이 묶여 있어, 단원 순서와 학년 배치는 교과서 출판사마다 조금씩 다를 수 있습니다.</p></div>
+    <div><h3>이전 교육과정과 달라진 점</h3><p>행렬이 공통수학1로 돌아오고, 수학Ⅰ·Ⅱ가 대수·미적분Ⅰ로, 미적분이 미적분Ⅱ로 바뀌었습니다. 중학교에서는 대푯값이 중1로, 상자그림이 중3에 새로 들어왔습니다.</p></div>
+  </div>
+</section>
+<footer class="wrap">교육부 2022 개정 수학과 교육과정과 2028학년도 수능 개편안을 바탕으로 정리. 세부 개념 이름은 교과서별 표현과 다를 수 있습니다.</footer>
+
+<script>
+{
+const C={m1:['중1','mid'],m2:['중2','mid'],m3:['중3','mid'],c1:['공통1','com'],c2:['공통2','com'],al:['대수','csat'],ca:['미적Ⅰ','csat'],ps:['확통','csat'],cb:['미적Ⅱ','elec'],ge:['기하','elec']};
+const S=[
+{k:'A',n:'수와 식',d:'수와 연산 → 대수',side:1,u:[
+['a1','m1','소인수분해','소수와 합성수|거듭제곱|소인수분해|최대공약수·최소공배수',''],
+['a2','m1','정수와 유리수','양수와 음수|절댓값|수의 대소|유리수의 사칙계산',''],
+['a3','m1','문자의 사용과 식','문자의 사용|식의 값|일차식의 계산','a2'],
+['a4','m1','일차방정식','등식의 성질|이항|일차방정식의 풀이와 활용','a3'],
+['a5','m2','유리수와 순환소수','유한소수|순환소수|순환소수의 분수 표현','a2'],
+['a6','m2','식의 계산','지수법칙|단항식의 곱셈·나눗셈|다항식의 덧셈·뺄셈','a3'],
+['a7','m2','일차부등식','부등식의 성질|일차부등식의 풀이와 활용','a4'],
+['a8','m2','연립일차방정식','미지수가 2개인 일차방정식|대입법·가감법|연립방정식의 활용','a4'],
+['a9','m3','제곱근과 실수','제곱근의 뜻과 성질|무리수와 실수|근호를 포함한 식의 계산','a5'],
+['a10','m3','다항식의 곱셈과 인수분해','곱셈 공식|인수분해 공식','a6'],
+['a11','m3','이차방정식','인수분해를 이용한 풀이|완전제곱식|근의 공식|이차방정식의 활용','a10 a9 a8'],
+['a12','c1','다항식','다항식의 연산|항등식|나머지정리·인수정리|조립제법|인수분해','a10'],
+['a13','c1','방정식과 부등식','복소수|판별식|근과 계수의 관계|이차방정식과 이차함수|삼차·사차방정식|연립이차방정식|연립일차부등식|이차부등식','a11 a12 a7 b4'],
+['a14','c1','행렬','행렬의 뜻|행렬의 덧셈·뺄셈·실수배|행렬의 곱셈','a8'],
+['a15','c2','집합과 명제','집합의 연산|명제와 조건|필요조건·충분조건|대우와 귀류법|절대부등식',''],
+['a16','al','지수와 로그','거듭제곱근|지수의 확장|로그의 뜻과 성질|상용로그','a9 a6'],
+['a17','al','수열','등차수열|등비수열|합의 기호 Σ|여러 가지 수열의 합|귀납적 정의|수학적 귀납법','a15']]},
+{k:'B',n:'함수와 미적분',d:'변화와 관계 → 해석',side:1,u:[
+['b1','m1','좌표평면과 그래프','순서쌍과 좌표|그래프의 해석|정비례와 반비례',''],
+['b2','m2','일차함수와 그래프','함수의 뜻|기울기와 절편|일차함수의 그래프','b1'],
+['b3','m2','일차함수와 일차방정식','직선의 방정식|연립방정식의 해와 그래프','b2 a8'],
+['b4','m3','이차함수와 그래프','y=ax²|꼭짓점과 축|y=a(x−p)²+q|y=ax²+bx+c','b2 a10'],
+['b5','c2','함수','정의역·공역·치역|일대일대응|합성함수|역함수','b2 a15'],
+['b6','c2','유리함수와 무리함수','유리식|유리함수의 그래프|무리식|무리함수의 그래프','b5 a9'],
+['b7','al','지수함수와 로그함수','지수함수의 그래프|로그함수의 그래프|지수·로그 방정식과 부등식','a16 b5'],
+['b8','al','삼각함수','일반각과 호도법|삼각함수의 뜻|그래프와 주기|삼각함수 방정식·부등식','g9 b5'],
+['b9','ca','함수의 극한과 연속','함수의 극한|극한의 성질|연속함수|최대·최소 정리|사잇값 정리','b6'],
+['b10','ca','미분','미분계수|도함수|접선의 방정식|평균값 정리|증가·감소와 극값|그래프의 개형|방정식·부등식에 활용|속도와 가속도','b9'],
+['b11','ca','적분','부정적분|정적분|미적분의 기본정리|넓이|속도와 거리','b10'],
+['b12','cb','수열의 극한','수열의 수렴·발산|등비수열의 극한|급수|등비급수','a17 b9'],
+['b13','cb','미분법','지수·로그함수의 미분|삼각함수의 덧셈정리|삼각함수의 미분|몫·합성함수의 미분|매개변수·음함수·역함수 미분|이계도함수와 변곡점','b10 b7 b8'],
+['b14','cb','적분법','여러 가지 함수의 적분|치환적분|부분적분|정적분과 급수|입체도형의 부피|곡선의 길이','b11 b13 b12']]},
+{k:'G',n:'도형과 기하',d:'도형과 측정 → 기하',side:-1,u:[
+['g1','m1','기본도형','점·선·면|각|위치 관계|평행선의 성질',''],
+['g2','m1','작도와 합동','기본 작도|삼각형의 작도|삼각형의 합동 조건','g1'],
+['g3','m1','평면도형의 성질','다각형의 내각·외각|원과 부채꼴|부채꼴의 호와 넓이','g1'],
+['g4','m1','입체도형의 성질','다면체|회전체|겉넓이와 부피','g3'],
+['g5','m2','삼각형의 성질','이등변삼각형|직각삼각형의 합동|외심과 내심','g2'],
+['g6','m2','사각형의 성질','평행사변형|여러 가지 사각형','g5'],
+['g7','m2','도형의 닮음','닮음 조건|평행선과 선분의 비|삼각형의 무게중심|닮음비와 넓이·부피','g5'],
+['g8','m2','피타고라스 정리','피타고라스 정리|직각삼각형이 되는 조건','g7'],
+['g9','m3','삼각비','사인·코사인·탄젠트|특수각의 삼각비|삼각비의 활용','g7 g8'],
+['g10','m3','원의 성질','원과 현|원의 접선|원주각','g5'],
+['g11','c2','도형의 방정식','두 점 사이의 거리|선분의 내분점|직선의 방정식|점과 직선 사이의 거리|원의 방정식|원과 직선의 위치 관계|평행이동·대칭이동','b3 g8 g10'],
+['g12','al','삼각함수의 활용','사인법칙|코사인법칙|삼각형의 넓이','b8 g9'],
+['g13','ge','이차곡선','포물선|타원|쌍곡선|이차곡선의 접선','g11'],
+['g14','ge','평면벡터','벡터의 연산|위치벡터|벡터의 내적|직선·원의 벡터방정식','g11'],
+['g15','ge','공간도형과 공간좌표','직선과 평면의 위치 관계|삼수선 정리|정사영|공간좌표|구의 방정식','g4 g11']]},
+{k:'S',n:'확률과 통계',d:'자료와 가능성',side:-1,u:[
+['ps1','m1','자료의 정리와 해석','대푯값(평균·중앙값·최빈값)|줄기와 잎 그림|도수분포표·히스토그램|도수분포다각형|상대도수',''],
+['ps2','m2','경우의 수와 확률','경우의 수|확률의 뜻|확률의 성질과 계산',''],
+['ps3','m3','산포도','편차|분산과 표준편차','ps1'],
+['ps4','m3','상자그림과 상관관계','상자그림|산점도|상관관계','ps1'],
+['ps5','c1','경우의 수','합의 법칙·곱의 법칙|순열|조합','ps2'],
+['ps6','ps','순열과 조합','중복순열|같은 것이 있는 순열|중복조합|이항정리','ps5'],
+['ps7','ps','확률','확률의 덧셈정리|여사건의 확률|조건부확률|사건의 독립과 종속|독립시행','ps2 ps6'],
+['ps8','ps','통계','이산·연속확률변수|기댓값과 분산|이항분포|정규분포|표본평균의 분포|모평균의 추정|모비율의 추정','ps7 ps3']]}];
+
+const U={},post={};
+S.forEach(s=>s.u=s.u.map(([id,c,t,cs,p])=>{const o={id,c,t,cs:cs.split('|'),pre:p?p.split(' '):[],s};U[id]=o;return o}));
+Object.values(U).forEach(u=>u.pre.forEach(p=>(post[p]??=[]).push(u.id)));
+const nC=Object.values(U).reduce((a,u)=>a+u.cs.length,0);
+document.getElementById('nU').textContent=Object.keys(U).length;
+document.getElementById('nC').textContent=nC;
+
+const walk=(id,map,set)=>{(map(id)||[]).forEach(x=>{if(!set.has(x)){set.add(x);walk(x,map,set)}});return set};
+const anc=id=>walk(id,i=>U[i].pre,new Set());
+const des=id=>walk(id,i=>post[i],new Set());
+
+let mode='all',sel=null,allOpen=false,q='';const opened=new Set();
+const svg=document.getElementById('map'),box=document.getElementById('mapbox'),side=document.getElementById('side');
+const L={r:58,sx:190,sw:150,ux:390,uw:250,cx:690,uh:34,ch:21,gap:30};
+
+function focusSet(){
+  const f=new Set(),all=Object.values(U);
+  if(mode==='mid')all.filter(u=>C[u.c][1]==='mid').forEach(u=>f.add(u.id));
+  if(mode==='com')all.filter(u=>C[u.c][1]==='com').forEach(u=>f.add(u.id));
+  if(mode==='elec')all.filter(u=>C[u.c][1]==='elec').forEach(u=>f.add(u.id));
+  if(mode==='csat'||mode==='csatpre')all.filter(u=>C[u.c][1]==='csat').forEach(u=>{f.add(u.id);if(mode==='csatpre')anc(u.id).forEach(x=>f.add(x))});
+  return mode==='all'?null:f;
+}
+function match(u){if(!q)return false;return u.t.includes(q)||u.cs.some(c=>c.includes(q))}
+
+function draw(){
+  const ff=focusSet(),chain=sel?new Set([sel,...anc(sel),...des(sel)]):null;
+  const hit=q?new Set(Object.values(U).filter(match).map(u=>u.id)):null;
+  const lit=id=>(chain?chain.has(id):true)&&(ff?ff.has(id):true)&&(hit?hit.has(id):true);
+  const isOpen=u=>allOpen||opened.has(u.id)||(hit&&hit.has(u.id));
+  let out='',edges='';
+  for(const sd of[1,-1]){
+    const ss=S.filter(s=>s.side===sd);
+    let tot=0;ss.forEach(s=>{s.u.forEach(u=>{u.n=isOpen(u)?u.cs.length:0;u.h=Math.max(L.uh,u.n*L.ch)+8;tot+=u.h});tot+=L.gap});tot-=L.gap;
+    let y=-tot/2;
+    ss.forEach(s=>{
+      s.u.forEach(u=>{u.y=y+u.h/2;y+=u.h});
+      s.y=(s.u[0].y+s.u[s.u.length-1].y)/2;y+=L.gap;
+      const col=`var(--${s.k})`,sx=sd*L.sx,so=sd*(L.sx+L.sw);
+      const sl=s.u.some(u=>lit(u.id));
+      edges+=`<path d="M${sd*L.r},0 C${sd*L.sx*.6},0 ${sd*L.sx*.4},${s.y} ${sx},${s.y}" stroke="${col}" stroke-width="5" fill="none" opacity="${sl?1:.2}"/>`;
+      out+=`<g class="n" opacity="${sl?1:.25}"><rect x="${sd>0?sx:so}" y="${s.y-24}" width="${L.sw}" height="48" rx="24" fill="${col}"/><text x="${sx+sd*L.sw/2}" y="${s.y-2}" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">${s.n}</text><text x="${sx+sd*L.sw/2}" y="${s.y+15}" text-anchor="middle" fill="#fff" font-size="11" opacity=".9">${s.d}</text></g>`;
+      s.u.forEach(u=>{
+        const on=lit(u.id),ux0=sd>0?L.ux:-L.ux-L.uw,tier=C[u.c][1];
+        edges+=`<path d="M${so},${s.y} C${sd*(L.sx+L.sw+60)},${s.y} ${sd*(L.ux-60)},${u.y} ${sd*L.ux},${u.y}" stroke="${col}" stroke-width="2.2" fill="none" opacity="${on?.9:.15}"/>`;
+        const bf=tier==='csat'?'var(--csat)':tier==='com'?'var(--card)':'none',bt=tier==='csat'?'#fff':'var(--ink)',dash=tier==='elec'?' stroke-dasharray="4 3"':'';
+        const sw=u.id===sel?3:1.3,sc=u.id===sel?'var(--csat)':col;
+        out+=`<g class="n" tabindex="0" role="button" data-u="${u.id}" opacity="${on?1:.2}" style="cursor:pointer"><rect x="${ux0}" y="${u.y-15}" width="${L.uw}" height="30" rx="8" fill="var(--pill)" stroke="${sc}" stroke-width="${sw}"/><rect x="${ux0+5}" y="${u.y-10}" width="48" height="20" rx="5" fill="${bf}" stroke="${tier==='csat'?'none':'var(--mute)'}"${dash}/><text x="${ux0+29}" y="${u.y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${bt}">${C[u.c][0]}</text><text x="${ux0+62}" y="${u.y+5}" font-size="14" font-weight="${tier==='csat'?700:500}" fill="var(--ink)">${u.t}</text><text x="${ux0+L.uw-10}" y="${u.y+5}" text-anchor="end" font-size="13" fill="var(--mute)">${u.n?'−':'+'}</text></g>`;
+        if(u.n){const x0=sd*(L.ux+L.uw),cx=sd*L.cx;
+          u.cs.forEach((c,i)=>{const cy=u.y-(u.n-1)*L.ch/2+i*L.ch,h=q&&c.includes(q);
+            edges+=`<path d="M${x0},${u.y} C${x0+sd*40},${u.y} ${cx-sd*50},${cy} ${cx-sd*6},${cy}" stroke="${col}" stroke-width="1.2" fill="none" opacity="${on?.6:.12}"/>`;
+            out+=`<g class="n" opacity="${on?1:.2}"><circle cx="${cx}" cy="${cy}" r="3.5" fill="${col}"/><text x="${cx+sd*9}" y="${cy+4.5}" font-size="13" text-anchor="${sd>0?'start':'end'}" fill="${h?'var(--csat)':'var(--ink)'}" font-weight="${h?700:400}">${c}</text></g>`})}
+      });
+    });
+  }
+  let cross='';
+  if(sel){[sel,...anc(sel),...des(sel)].forEach(id=>U[id].pre.forEach(p=>{
+    if(!chain.has(p))return;const a=U[p],b=U[id],sa=a.s.side,sb=b.s.side,ax=sa*(L.ux-2),bx=sb*(L.ux-2);
+    const k=sa===sb?sa*(L.ux-110-Math.min(60,Math.abs(a.y-b.y)/8)):0;
+    cross+=`<path d="M${ax},${a.y} C${sa===sb?k:sa*(L.ux-160)},${a.y} ${sa===sb?k:sb*(L.ux-160)},${b.y} ${bx},${b.y}" stroke="var(--csat)" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"/>`}))}
+  svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--csat)"/></marker></defs>`+edges+cross+out+
+   `<g><circle r="${L.r}" fill="var(--ink)"/><text y="2" text-anchor="middle" fill="var(--bg)" font-size="24" font-weight="900">수학</text><text y="22" text-anchor="middle" fill="var(--bg)" font-size="11">중1 → 수능</text></g>`;
+  view();
+}
+
+/* pan & zoom */
+let vb=null;
+function bounds(){const ys=Object.values(U).flatMap(u=>[u.y-u.h/2,u.y+u.h/2]);const anyOpen=Object.values(U).some(u=>u.n);const w=anyOpen?L.cx+220:L.ux+L.uw+20;return{x:-w,y:Math.min(...ys)-20,w:2*w,h:Math.max(...ys)-Math.min(...ys)+40}}
+function fit(){vb=bounds();view()}
+function view(){if(!vb)vb=bounds();svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function scale(){return Math.max(vb.w/svg.clientWidth,vb.h/svg.clientHeight)}
+function zoom(f,px,py){const r=svg.getBoundingClientRect(),s=scale();px??=r.width/2;py??=r.height/2;
+  const cx=vb.x+vb.w/2+(px-r.width/2)*s,cy=vb.y+vb.h/2+(py-r.height/2)*s;
+  vb={x:cx-(cx-vb.x)*f,y:cy-(cy-vb.y)*f,w:vb.w*f,h:vb.h*f};view()}
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let dr=null,moved=false;
+svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+window.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;box.classList.add('drag')}if(moved){const s=scale();vb.x=dr.vx-dx*s;vb.y=dr.vy-dy*s;view()}});
+window.addEventListener('pointerup',()=>{dr=null;box.classList.remove('drag')});
+document.getElementById('zin').onclick=()=>zoom(1/1.3);
+document.getElementById('zout').onclick=()=>zoom(1.3);
+document.getElementById('fit').onclick=fit;
+
+function pick(id){
+  if(sel===id){sel=null;opened.delete(id);panel();draw();return}
+  sel=id;opened.add(id);panel();draw();
+}
+svg.addEventListener('click',e=>{if(moved)return;const g=e.target.closest('[data-u]');if(g)pick(g.dataset.u);else if(sel){sel=null;panel();draw()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.u)}});
+
+const intro=side.innerHTML;
+function chip(id){const u=U[id];return `<button data-go="${id}">${C[u.c][0]} · ${u.t}</button>`}
+function panel(){
+  if(!sel){side.innerHTML=intro;return}
+  const u=U[sel],t=C[u.c][1],a=[...anc(sel)],d=[...des(sel)];
+  const nm={m1:'중학교 1학년',m2:'중학교 2학년',m3:'중학교 3학년',c1:'공통수학1 (고1)',c2:'공통수학2 (고1)',al:'대수 (일반선택)',ca:'미적분Ⅰ (일반선택)',ps:'확률과 통계 (일반선택)',cb:'미적분Ⅱ (진로선택)',ge:'기하 (진로선택)'}[u.c];
+  side.innerHTML=`<span class="tag ${t==='csat'?'cs':''}">${nm}${t==='csat'?' · 수능':''}</span><h2>${u.t}</h2><span class="hint">${u.s.n} 갈래</span>
+  <h3>핵심 개념</h3><ul>${u.cs.map(c=>`<li>${c}</li>`).join('')}</ul>
+  <h3>바로 앞 단원 (선수)</h3><div class="chips">${u.pre.map(chip).join('')||'<span class="hint">이 갈래의 출발점</span>'}</div>
+  <h3>바로 이어지는 단원 (후속)</h3><div class="chips">${(post[sel]||[]).map(chip).join('')||'<span class="hint">이 갈래의 끝</span>'}</div>
+  <p class="hint" style="margin-top:16px">연결된 단원 전체: 앞쪽 ${a.length}개, 뒤쪽 ${d.length}개</p>`;
+}
+side.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sel=null;pick(b.dataset.go)}});
+
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const ex=document.getElementById('exp');
+ex.onclick=()=>{allOpen=!allOpen;ex.setAttribute('aria-pressed',allOpen);ex.setAttribute('aria-label',allOpen?'개념 모두 접기':'개념 모두 펼치기');draw();fit()};
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+
+/* road */
+const R=[['중1',['m1']],['중2',['m2']],['중3',['m3']],['고1',['c1','c2']],['고2',['al','ca','ps']],['고3',['cb','ge']]];
+const desc={m1:'소인수분해 · 정수와 유리수 · 일차방정식 · 기본도형 · 자료의 정리',m2:'순환소수 · 연립방정식 · 일차함수 · 닮음 · 피타고라스 · 확률',m3:'실수 · 인수분해 · 이차방정식 · 이차함수 · 삼각비 · 원 · 산포도',c1:'다항식 · 방정식과 부등식 · 경우의 수 · 행렬',c2:'도형의 방정식 · 집합과 명제 · 함수',al:'지수·로그 · 삼각함수 · 수열',ca:'극한과 연속 · 미분 · 적분',ps:'순열과 조합 · 확률 · 통계',cb:'수열의 극한 · 미분법 · 적분법',ge:'이차곡선 · 평면벡터 · 공간도형'};
+const full={m1:'중학교 수학 1',m2:'중학교 수학 2',m3:'중학교 수학 3',c1:'공통수학1',c2:'공통수학2',al:'대수',ca:'미적분Ⅰ',ps:'확률과 통계',cb:'미적분Ⅱ',ge:'기하'};
+document.getElementById('road').innerHTML=R.map(([g,cs])=>`<div class="row"><b>${g}</b><div>${cs.map(c=>{const t=C[c][1];return `<div class="cour ${t==='csat'?'cs':t==='elec'?'el':''}">${full[c]}${t==='csat'?' · 수능':t==='elec'?' · 수능 제외':''}<small>${desc[c]}</small></div>`}).join('')}</div></div>`).join('');
+
+draw();fit();
+new ResizeObserver(()=>view()).observe(svg);
+}
+</script>
+</body>
+</html>

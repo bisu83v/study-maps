@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중1부터 고3까지 사회 개념 지도</title>
+<meta name="claude:search" content="중학교부터 고등학교 3학년까지 2022 개정 교육과정 사회·역사·도덕 단원과 핵심 개념을 한 장에 담은 마인드맵 포스터. 지리, 일반사회, 역사, 윤리 네 갈래로 뻗으며, 단원을 누르면 선수·후속 단원 연결이 강조된다. 2028 수능 범위인 통합사회1·2와 한국사1·2를 강조하고 검색, 확대·이동을 지원하는 사회 로드맵, 개념 계통도.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121218);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5d6470,#9aa3b2);
+--line:light-dark(#e3e5ea,#272735);--card:light-dark(#f3f3f7,#1b1b24);--pill:light-dark(#ffffff,#1c1c26);
+--hero:light-dark(#3b3486,#2a2566);--csat:light-dark(#e2323b,#ff5961);
+--G:light-dark(#0f8a77,#3cc8b0);--S:light-dark(#2f62d9,#6f97ff);--H:light-dark(#b45309,#f5a13a);--M:light-dark(#8a3fb8,#c58af0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fff}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;padding-block:22px 20px}
+h1{font-weight:900;font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em}
+header p{margin:8px 0 0;opacity:.9;max-width:62ch}
+.stats{display:flex;gap:24px}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1}
+.stats span{font-size:13px;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,input{font:inherit;color:inherit}
+.seg button,.tool button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--pill);border-radius:999px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.cs[aria-pressed=true]{background:var(--csat);border-color:var(--csat);color:#fff}
+button:focus-visible,input:focus-visible,g[tabindex]:focus-visible{outline:3px solid var(--csat);outline-offset:2px}
+.tool{display:flex;gap:6px;margin-left:auto;align-items:center}
+.tool button{width:40px;padding:0}
+#q{height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--pill);font-size:16px;width:190px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-bottom:1px solid var(--line)}
+#mapbox{position:relative;height:min(80vh,860px);min-height:460px;touch-action:none;cursor:grab}
+#mapbox.drag{cursor:grabbing}
+svg#map{width:100%;height:100%;display:block;user-select:none}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:6px 10px;border-radius:10px;pointer-events:none}
+.legend i{display:inline-block;width:26px;height:15px;border-radius:4px;vertical-align:-3px;margin-right:5px}
+aside{border-left:1px solid var(--line);padding:18px;overflow:auto;max-height:min(80vh,860px)}
+aside h2{font-size:24px;line-height:1.15;margin:4px 0 6px;font-weight:900}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--card)}
+.tag.cs{background:var(--csat);color:#fff}
+aside ul{padding-left:18px;margin:8px 0 14px}
+aside h3{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--pill);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px}
+.hint{color:var(--mute);font-size:14px}
+section{padding-block:34px}
+h2.sec{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.road{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.row>b{font-size:18px;font-weight:900}
+.row>div{display:flex;flex-wrap:wrap;gap:8px}
+.cour{border-radius:10px;padding:10px 14px;background:var(--card);font-weight:700;font-size:15px;border:2px solid transparent}
+.cour small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cour.cs{background:var(--csat);color:#fff}.cour.cs small{color:#ffe0e1}
+.cour.el{background:transparent;border:2px dashed var(--line)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.notes div{border-top:3px solid var(--ink);padding-top:10px}
+.notes h3{margin:0 0 4px;font-size:17px}
+.notes p{margin:0;color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:13px;padding-block:20px 40px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}.tool{margin-left:0}#q{width:150px}#mapbox{height:70vh}}
+@media(prefers-reduced-motion:no-preference){svg#map .n,svg#map path{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <a href="../" style="color:#fff;opacity:.85;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:10px">← 과목 지도 모음 · 공부법 가이드</a>
+    <h1>중1부터 고3까지,<br>사회 개념 지도</h1>
+    <p>2022 개정 교육과정 기준 · 지리, 일반사회, 역사, 윤리 네 갈래로 중학교 사회·역사·도덕이 통합사회, 한국사, 선택 과목으로 이어지는 길을 한 장에 담았습니다. 단원을 누르면 선수·후속 단원이 함께 켜집니다.</p>
+  </div>
+  <div class="stats"><div><b id="nU">–</b><span>단원·과목</span></div><div><b id="nC">–</b><span>핵심 개념</span></div><div><b>2</b><span>수능 과목(통합사회·한국사)</span></div></div>
+</div></header>
+
+<div class="wrap bar">
+  <div class="seg" id="seg">
+    <button data-m="all" aria-pressed="true">전체</button>
+    <button data-m="mid" aria-pressed="false">중학교</button>
+    <button data-m="csat" class="cs" aria-pressed="false">수능 범위(통합사회·한국사)</button>
+    <button data-m="csatpre" class="cs" aria-pressed="false">수능 + 선수 단원</button>
+    <button data-m="gen" aria-pressed="false">일반선택</button>
+    <button data-m="elec" aria-pressed="false">진로선택</button>
+  </div>
+  <div class="tool">
+    <input id="q" type="search" placeholder="개념 검색 (예: 기회비용)" aria-label="개념 검색">
+    <button id="exp" title="개념 모두 펼치기/접기" aria-label="개념 모두 펼치기" aria-pressed="false">⇔</button>
+    <button id="zin" aria-label="확대">+</button>
+    <button id="zout" aria-label="축소">−</button>
+    <button id="fit" aria-label="전체 보기">⤢</button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="mapbox">
+    <svg id="map" role="img" aria-label="사회 개념 마인드맵: 가운데 사회에서 네 갈래로 뻗어 중1부터 고3 과목 단원과 핵심 개념이 학년 순으로 이어진다"></svg>
+    <div class="legend">
+      <span><i style="border:1.5px solid var(--mute)"></i>중학교(사회·역사·도덕)</span>
+      <span><i style="background:var(--csat)"></i>2028 수능(통합사회·한국사)</span>
+      <span><i style="background:var(--card);border:1.5px solid var(--mute)"></i>일반선택</span>
+      <span><i style="border:1.5px dashed var(--mute)"></i>진로선택</span>
+    </div>
+  </div>
+  <aside id="side" aria-live="polite">
+    <span class="tag">사용법</span>
+    <h2>단원을 눌러 보세요</h2>
+    <p class="hint">단원을 누르면 핵심 개념이 펼쳐지고, 먼저 배워야 할 단원과 이어서 배울 단원이 점선 화살표로 연결됩니다. 끌어서 이동하고, 휠이나 + − 버튼으로 확대합니다.</p>
+    <h3>추천 보기</h3>
+    <div class="chips">
+      <button data-go="h17">오늘날의 대한민국까지</button>
+      <button data-go="s13">시장경제의 뿌리</button>
+      <button data-go="m6">정의는 어디서 배울까?</button>
+    </div>
+  </aside>
+</div>
+
+<section class="wrap">
+  <h2 class="sec">2028 수능 사회는 고1 통합사회, 그리고 필수 한국사</h2>
+  <p class="lead">2028학년도 수능부터 탐구 영역은 선택과목 없이 통합사회와 통합과학을 모두 봅니다. 한국사는 지금처럼 필수 영역으로, 2022 개정 한국사1·2가 근거입니다. 고2·고3 사회 선택 과목은 수능 범위가 아니지만, 내신과 진로에 중요합니다.</p>
+  <div class="road" id="road"></div>
+  <div class="notes">
+    <div><h3>적용 시기</h3><p>2022 개정 교육과정은 2025년 중1·고1부터 적용(중2 2026년, 중3 2027년). 2025년 고1이 치르는 2028학년도 수능부터 통합사회가 출제됩니다.</p></div>
+    <div><h3>중학교 과목은 학년이 정해져 있지 않다</h3><p>중학교 사회①·②, 역사①·②, 도덕①·②를 몇 학년에 배울지는 학교가 정합니다. 그래서 학년 대신 과목 이름을 붙였고, 단원명은 교과서마다 다를 수 있습니다.</p></div>
+    <div><h3>선택 과목은 큰 주제만</h3><p>일반선택과 진로선택 과목은 과목 하나를 한 칸으로 묶고 큰 주제만 적었습니다. 융합선택(여행지리, 사회문제 탐구, 금융과 경제생활, 윤리문제 탐구, 기후변화와 지속가능한 세계, 역사로 탐구하는 현대 세계)은 아래 표에만 넣었습니다.</p></div>
+  </div>
+</section>
+<footer class="wrap">교육부 2022 개정 사회과·도덕과 교육과정과 2028학년도 수능 개편안을 바탕으로 정리. 세부 개념 이름은 교과서별 표현과 다를 수 있습니다.</footer>
+
+<script>
+{
+const C={S1:['사회①','mid','중학교 사회①'],S2:['사회②','mid','중학교 사회②'],Y1:['역사①','mid','중학교 역사① (세계사)'],Y2:['역사②','mid','중학교 역사② (한국사)'],D1:['도덕①','mid','중학교 도덕①'],D2:['도덕②','mid','중학교 도덕②'],T1:['통합1','csat','통합사회1 (고1 공통)'],T2:['통합2','csat','통합사회2 (고1 공통)'],K1:['한국사1','csat','한국사1 (고1 공통 · 필수 영역)'],K2:['한국사2','csat','한국사2 (고1 공통 · 필수 영역)'],GN:['일반','gen','일반선택 과목'],EV:['진로','elec','진로선택 과목']};
+const S=[
+{k:'G',n:'지리',d:'공간 · 환경 · 지역',side:1,u:[
+['g1','S1','지리적 속성과 공간 관계','위치와 영역|지도와 지리 정보|지역의 구분',''],
+['g2','S1','기후 환경과 인간 생활','세계의 기후 지역|기후와 의식주|극한 기후 지역','g1'],
+['g3','S1','자연환경과 인간 생활','산지·해안 지형|자연 경관과 관광|자연재해와 대응','g1'],
+['g4','S1','다양한 세계, 다양한 문화','문화 지역|문화의 전파와 변용|문화 갈등과 공존','g1'],
+['g5','S2','인구 변화와 인구 문제','인구 분포|인구 이동|저출산·고령화',''],
+['g6','S2','사람이 만든 삶터, 도시','도시의 내부 구조|도시화|살기 좋은 도시','g5'],
+['g7','S2','글로벌 경제 활동과 지역 변화','농업의 세계화|다국적 기업|서비스업의 세계화',''],
+['g8','S2','환경 문제와 지속가능한 환경','기후 변화|환경 문제의 지역 이동|생활 속 환경 이슈','g2'],
+['g9','S2','세계 속의 우리나라','우리나라의 영역과 독도|지역화 전략|통일 국토의 미래','g1'],
+['g10','T1','자연환경과 인간','기후·지형과 생활 양식|자연재해와 안전|인간과 자연의 관계','g2 g3'],
+['g11','T1','생활공간과 사회','산업화와 도시화|교통·통신의 발달|정보화와 지역 변화','g6 g7'],
+['g12','T2','세계화와 평화','세계화의 양상|국제 분쟁과 평화|남북 분단과 동아시아 갈등','g7 g9'],
+['g13','T2','미래와 지속가능한 삶','세계의 인구 문제|자원과 에너지|지속가능한 발전과 미래','g5 g8'],
+['g14','GN','세계시민과 지리','세계화와 지역|기후와 생활|세계의 종교와 문화|인구·자원과 지속가능성|평화와 공존','g12 g13'],
+['g15','EV','한국지리 탐구','국토의 위치와 영역|지형과 기후|인구와 도시|산업과 지역','g9 g11'],
+['g16','EV','도시의 미래 탐구','도시 구조와 도시 체계|도시 문제|지속가능한 도시','g6 g11']]},
+{k:'S',n:'일반사회',d:'정치 · 법 · 경제 · 사회문화',side:1,u:[
+['s1','S1','개인과 사회생활','사회화|사회적 지위와 역할|사회 집단',''],
+['s2','S1','문화의 이해','문화의 의미와 속성|문화 상대주의|대중문화',''],
+['s3','S1','정치 생활과 민주주의','정치와 민주주의|정치 과정과 시민 참여|선거와 정당',''],
+['s4','S1','인권과 헌법','인권과 기본권|기본권의 제한|인권 침해와 구제',''],
+['s5','S2','헌법과 국가 기관','국회|대통령과 행정부|법원과 헌법재판소','s4'],
+['s6','S2','경제생활과 선택','희소성과 선택|기회비용|기업의 역할|금융 생활',''],
+['s7','S2','시장 경제와 가격','수요와 공급|시장 가격의 결정|가격 변동','s6'],
+['s8','S2','국민 경제와 국제 거래','국내 총생산|물가와 실업|국제 거래와 환율','s7'],
+['s9','S2','사회 변동과 사회 문제','사회 변동|저출산·고령화|사회 문제의 해결','s1'],
+['s10','T1','통합적 관점','시간적·공간적 관점|사회적·윤리적 관점|통합적 관점의 의미',''],
+['s11','T1','문화와 다양성','문화권|문화 변동|문화 상대주의와 보편 윤리|다문화 사회','s2 g4'],
+['s12','T2','인권보장과 헌법','인권의 의미와 변화|헌법과 기본권|시민 참여|국내외 인권 문제','s4 s5'],
+['s13','T2','시장경제와 지속가능발전','자본주의의 전개|합리적 선택|시장 실패와 정부|국제 무역|금융 생활 설계','s7 s8'],
+['s14','GN','사회와 문화','사회·문화 현상 탐구|개인과 사회 구조|문화와 일상|사회 불평등|사회 변동','s11 s9'],
+['s15','EV','정치','민주주의와 정치 과정|정부 형태|선거와 정당|국제 정치','s3 s12'],
+['s16','EV','법과 사회','헌법과 기본권|민법(계약·가족)|형법|근로자의 권리','s12'],
+['s17','EV','경제','경제 문제와 경제 체제|시장과 가격|국민 경제와 경제 정책|국제 경제','s13'],
+['s18','EV','국제 관계의 이해','국제 관계의 시각|국제기구와 국제법|안보와 평화','s15']]},
+{k:'H',n:'역사',d:'한국사 · 세계사',side:-1,u:[
+['h1','Y1','문명의 발생과 고대 세계','선사 문화|4대 문명|고대 제국',''],
+['h2','Y1','세계 종교의 확산과 지역 문화','불교·크리스트교·이슬람교|동아시아 문화권|유럽 봉건 사회','h1'],
+['h3','Y1','교류의 확대와 전통 사회','몽골 제국과 교류|신항로 개척|아시아의 제국','h2'],
+['h4','Y1','제국주의와 국민 국가의 형성','시민 혁명|산업 혁명|제국주의와 민족 운동','h3'],
+['h5','Y1','세계대전과 현대 세계','제1·2차 세계대전|냉전|세계화와 현대의 과제','h4'],
+['h6','Y2','선사 문화와 고조선','구석기·신석기|청동기와 고조선|여러 나라의 성장',''],
+['h7','Y2','삼국과 남북국','삼국의 성립과 발전|통일 신라와 발해','h6'],
+['h8','Y2','고려와 조선','고려의 정치와 대외 관계|조선의 건국과 통치 체제|조선 후기 사회 변화','h7'],
+['h9','Y2','근대 국가 수립 운동','개항|갑신정변·동학 농민 운동·갑오개혁|대한제국과 국권 수호','h8 h4'],
+['h10','Y2','일제 강점과 민족 운동','식민 통치|3·1 운동과 임시 정부|국내외 독립운동','h9'],
+['h11','Y2','대한민국의 발전','광복과 정부 수립|6·25 전쟁|민주주의 발전|경제 성장','h10 h5'],
+['h12','K1','근대 이전 한국사의 이해','고대 국가의 형성|고려의 성립과 변천|조선의 정치 운영','h8'],
+['h13','K1','근대 이전 한국사의 탐구','사회 구조와 신분|사상과 문화|대외 관계','h12'],
+['h14','K1','근대 국가 수립의 노력','개항과 개화 정책|동학 농민 운동과 갑오개혁|독립 협회와 대한제국|국권 수호 운동','h13 h9'],
+['h15','K2','일제 식민 통치와 민족운동','식민 통치 정책의 변화|3·1 운동과 대한민국 임시 정부|무장 독립 투쟁|건국 준비 활동','h14 h10'],
+['h16','K2','대한민국의 발전','광복과 정부 수립|6·25 전쟁|4·19 혁명과 민주화 운동|경제 성장','h15 h11'],
+['h17','K2','오늘날의 대한민국','6월 민주 항쟁 이후 민주주의|외환 위기와 경제 변화|남북 관계|세계 속의 한국','h16'],
+['h18','GN','세계사','고대 문명|지역 세계의 형성|근대 세계의 성립|제국주의와 세계대전|현대 세계','h5'],
+['h19','EV','동아시아 역사 기행','동아시아의 교류|전쟁과 평화|동아시아의 오늘','h18 h12']]},
+{k:'M',n:'윤리',d:'도덕 · 정의 · 사상',side:-1,u:[
+['m1','D1','자신과의 관계','도덕적 성찰|자아 정체성|삶의 목적',''],
+['m2','D1','타인과의 관계','가정·우정·이웃|배려와 존중|갈등의 평화적 해결','m1'],
+['m3','D2','사회·공동체와의 관계','정의와 공정|인권 존중|통일 윤리|세계 시민','m2'],
+['m4','D2','자연·초월과의 관계','생명 존중|환경 윤리|삶의 의미와 행복','m2'],
+['m5','T1','인간, 사회, 환경과 행복','행복의 의미와 기준|질 높은 정주 환경|경제적 안정|민주주의와 도덕적 실천','m4'],
+['m6','T2','사회정의와 불평등','정의의 의미와 기준|자유주의와 공동체주의|사회 불평등과 개선','m3'],
+['m7','GN','현대사회와 윤리','생명 윤리|분배 정의와 처벌|과학기술·정보 윤리|문화와 윤리|평화와 공존','m5 m6'],
+['m8','EV','윤리와 사상','동양 윤리(유교·불교·도가)|서양 윤리|사회사상(국가·민주주의·자본주의)','m7'],
+['m9','EV','인문학과 윤리','인문학적 성찰|삶의 의미|윤리적 탐구','m7']]}];
+
+const U={},post={};
+S.forEach(s=>s.u=s.u.map(([id,c,t,cs,p])=>{const o={id,c,t,cs:cs.split('|'),pre:p?p.split(' '):[],s};U[id]=o;return o}));
+Object.values(U).forEach(u=>u.pre.forEach(p=>(post[p]??=[]).push(u.id)));
+document.getElementById('nU').textContent=Object.keys(U).length;
+document.getElementById('nC').textContent=Object.values(U).reduce((a,u)=>a+u.cs.length,0);
+
+const walk=(id,map,set)=>{(map(id)||[]).forEach(x=>{if(!set.has(x)){set.add(x);walk(x,map,set)}});return set};
+const anc=id=>walk(id,i=>U[i].pre,new Set());
+const des=id=>walk(id,i=>post[i],new Set());
+const tier=u=>C[u.c][1];
+
+let mode='all',sel=null,allOpen=false,q='';const opened=new Set();
+const svg=document.getElementById('map'),box=document.getElementById('mapbox'),side=document.getElementById('side');
+const L={r:58,sx:190,sw:150,ux:390,uw:300,cx:740,uh:34,ch:21,gap:30};
+
+function focusSet(){
+  if(mode==='all')return null;
+  const f=new Set(),all=Object.values(U);
+  if(mode==='csat'||mode==='csatpre')all.filter(u=>tier(u)==='csat').forEach(u=>{f.add(u.id);if(mode==='csatpre')anc(u.id).forEach(x=>f.add(x))});
+  else all.filter(u=>tier(u)===mode).forEach(u=>f.add(u.id));
+  return f;
+}
+const match=u=>q&&(u.t.includes(q)||u.cs.some(c=>c.includes(q)));
+
+function draw(){
+  const ff=focusSet(),chain=sel?new Set([sel,...anc(sel),...des(sel)]):null;
+  const hit=q?new Set(Object.values(U).filter(match).map(u=>u.id)):null;
+  const lit=id=>(chain?chain.has(id):true)&&(ff?ff.has(id):true)&&(hit?hit.has(id):true);
+  const isOpen=u=>allOpen||opened.has(u.id)||(hit&&hit.has(u.id));
+  let out='',edges='';
+  for(const sd of[1,-1]){
+    const ss=S.filter(s=>s.side===sd);
+    let tot=0;ss.forEach(s=>{s.u.forEach(u=>{u.n=isOpen(u)?u.cs.length:0;u.h=Math.max(L.uh,u.n*L.ch)+8;tot+=u.h});tot+=L.gap});tot-=L.gap;
+    let y=-tot/2;
+    ss.forEach(s=>{
+      s.u.forEach(u=>{u.y=y+u.h/2;y+=u.h});
+      s.y=(s.u[0].y+s.u[s.u.length-1].y)/2;y+=L.gap;
+      const col=`var(--${s.k})`,sx=sd*L.sx,so=sd*(L.sx+L.sw),sl=s.u.some(u=>lit(u.id));
+      edges+=`<path d="M${sd*L.r},0 C${sd*L.sx*.6},0 ${sd*L.sx*.4},${s.y} ${sx},${s.y}" stroke="${col}" stroke-width="5" fill="none" opacity="${sl?1:.2}"/>`;
+      out+=`<g class="n" opacity="${sl?1:.25}"><rect x="${sd>0?sx:so}" y="${s.y-24}" width="${L.sw}" height="48" rx="24" fill="${col}"/><text x="${sx+sd*L.sw/2}" y="${s.y-2}" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">${s.n}</text><text x="${sx+sd*L.sw/2}" y="${s.y+15}" text-anchor="middle" fill="#fff" font-size="11" opacity=".9">${s.d}</text></g>`;
+      s.u.forEach(u=>{
+        const on=lit(u.id),ux0=sd>0?L.ux:-L.ux-L.uw,t=tier(u);
+        edges+=`<path d="M${so},${s.y} C${sd*(L.sx+L.sw+60)},${s.y} ${sd*(L.ux-60)},${u.y} ${sd*L.ux},${u.y}" stroke="${col}" stroke-width="2.2" fill="none" opacity="${on?.9:.15}"/>`;
+        const bf=t==='csat'?'var(--csat)':t==='gen'?'var(--card)':'none',bt=t==='csat'?'#fff':'var(--ink)',dash=t==='elec'?' stroke-dasharray="4 3"':'';
+        const sw=u.id===sel?3:1.3,sc=u.id===sel?'var(--csat)':col;
+        out+=`<g class="n" tabindex="0" role="button" data-u="${u.id}" opacity="${on?1:.2}" style="cursor:pointer"><rect x="${ux0}" y="${u.y-15}" width="${L.uw}" height="30" rx="8" fill="var(--pill)" stroke="${sc}" stroke-width="${sw}"/><rect x="${ux0+5}" y="${u.y-10}" width="58" height="20" rx="5" fill="${bf}" stroke="${t==='csat'?'none':'var(--mute)'}"${dash}/><text x="${ux0+34}" y="${u.y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${bt}">${C[u.c][0]}</text><text x="${ux0+72}" y="${u.y+5}" font-size="14" font-weight="${t==='csat'?700:500}" fill="var(--ink)">${u.t}</text><text x="${ux0+L.uw-10}" y="${u.y+5}" text-anchor="end" font-size="13" fill="var(--mute)">${u.n?'−':'+'}</text></g>`;
+        if(u.n){const x0=sd*(L.ux+L.uw),cx=sd*L.cx;
+          u.cs.forEach((c,i)=>{const cy=u.y-(u.n-1)*L.ch/2+i*L.ch,h=q&&c.includes(q);
+            edges+=`<path d="M${x0},${u.y} C${x0+sd*40},${u.y} ${cx-sd*50},${cy} ${cx-sd*6},${cy}" stroke="${col}" stroke-width="1.2" fill="none" opacity="${on?.6:.12}"/>`;
+            out+=`<g class="n" opacity="${on?1:.2}"><circle cx="${cx}" cy="${cy}" r="3.5" fill="${col}"/><text x="${cx+sd*9}" y="${cy+4.5}" font-size="13" text-anchor="${sd>0?'start':'end'}" fill="${h?'var(--csat)':'var(--ink)'}" font-weight="${h?700:400}">${c}</text></g>`})}
+      });
+    });
+  }
+  let cross='';
+  if(sel){[...chain].forEach(id=>U[id].pre.forEach(p=>{
+    if(!chain.has(p))return;const a=U[p],b=U[id],sa=a.s.side,sb=b.s.side,ax=sa*(L.ux-2),bx=sb*(L.ux-2);
+    const k=sa*(L.ux-110-Math.min(60,Math.abs(a.y-b.y)/8));
+    cross+=`<path d="M${ax},${a.y} C${sa===sb?k:sa*(L.ux-160)},${a.y} ${sa===sb?k:sb*(L.ux-160)},${b.y} ${bx},${b.y}" stroke="var(--csat)" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"/>`}))}
+  svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--csat)"/></marker></defs>`+edges+cross+out+
+   `<g><circle r="${L.r}" fill="var(--ink)"/><text y="2" text-anchor="middle" fill="var(--bg)" font-size="24" font-weight="900">사회</text><text y="22" text-anchor="middle" fill="var(--bg)" font-size="11">중1 → 고3</text></g>`;
+  view();
+}
+
+let vb=null;
+function bounds(){const ys=Object.values(U).flatMap(u=>[u.y-u.h/2,u.y+u.h/2]);const anyOpen=Object.values(U).some(u=>u.n);const w=anyOpen?L.cx+230:L.ux+L.uw+20;return{x:-w,y:Math.min(...ys)-20,w:2*w,h:Math.max(...ys)-Math.min(...ys)+40}}
+function fit(){vb=bounds();view()}
+function view(){if(!vb)vb=bounds();svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function scale(){return Math.max(vb.w/svg.clientWidth,vb.h/svg.clientHeight)}
+function zoom(f,px,py){const r=svg.getBoundingClientRect(),s=scale();px??=r.width/2;py??=r.height/2;
+  const cx=vb.x+vb.w/2+(px-r.width/2)*s,cy=vb.y+vb.h/2+(py-r.height/2)*s;
+  vb={x:cx-(cx-vb.x)*f,y:cy-(cy-vb.y)*f,w:vb.w*f,h:vb.h*f};view()}
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let dr=null,moved=false;
+svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+window.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;box.classList.add('drag')}if(moved){const s=scale();vb.x=dr.vx-dx*s;vb.y=dr.vy-dy*s;view()}});
+window.addEventListener('pointerup',()=>{dr=null;box.classList.remove('drag')});
+document.getElementById('zin').onclick=()=>zoom(1/1.3);
+document.getElementById('zout').onclick=()=>zoom(1.3);
+document.getElementById('fit').onclick=fit;
+
+function pick(id){if(sel===id){sel=null;opened.delete(id)}else{sel=id;opened.add(id)}panel();draw()}
+svg.addEventListener('click',e=>{if(moved)return;const g=e.target.closest('[data-u]');if(g)pick(g.dataset.u);else if(sel){sel=null;panel();draw()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.u)}});
+
+const intro=side.innerHTML;
+const chip=id=>`<button data-go="${id}">${C[U[id].c][0]} · ${U[id].t}</button>`;
+function panel(){
+  if(!sel){side.innerHTML=intro;return}
+  const u=U[sel],t=tier(u),a=anc(sel).size,d=des(sel).size;
+  side.innerHTML=`<span class="tag ${t==='csat'?'cs':''}">${C[u.c][2]}${t==='csat'?' · 수능':''}</span><h2>${u.t}</h2><span class="hint">${u.s.n} 갈래</span>
+  <h3>핵심 개념</h3><ul>${u.cs.map(c=>`<li>${c}</li>`).join('')}</ul>
+  <h3>바로 앞 단원 (선수)</h3><div class="chips">${u.pre.map(chip).join('')||'<span class="hint">이 갈래의 출발점</span>'}</div>
+  <h3>바로 이어지는 단원 (후속)</h3><div class="chips">${(post[sel]||[]).map(chip).join('')||'<span class="hint">이 갈래의 끝</span>'}</div>
+  <p class="hint" style="margin-top:16px">연결된 단원 전체: 앞쪽 ${a}개, 뒤쪽 ${d}개</p>`;
+}
+side.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sel=null;pick(b.dataset.go)}});
+
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const ex=document.getElementById('exp');
+ex.onclick=()=>{allOpen=!allOpen;ex.setAttribute('aria-pressed',allOpen);ex.setAttribute('aria-label',allOpen?'개념 모두 접기':'개념 모두 펼치기');draw();fit()};
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+
+const R=[
+['중학교','',[['사회①','지리적 속성 · 기후와 지형 · 문화 · 개인과 사회 · 정치와 민주주의 · 인권과 헌법'],['사회②','인구 · 도시 · 글로벌 경제 · 환경 · 국가 기관 · 경제생활과 시장 · 사회 변동']]],
+['중학교','',[['역사① (세계사)','고대 문명 · 세계 종교 · 교류 · 제국주의 · 세계대전과 현대'],['역사② (한국사)','선사 · 삼국과 남북국 · 고려와 조선 · 근대 · 일제 강점 · 대한민국'],['도덕①·②','자신 · 타인 · 사회·공동체 · 자연·초월과의 관계']]],
+['고1','cs',[['통합사회1 · 수능','통합적 관점 · 인간, 사회, 환경과 행복 · 자연환경과 인간 · 문화와 다양성 · 생활공간과 사회'],['통합사회2 · 수능','인권보장과 헌법 · 사회정의와 불평등 · 시장경제와 지속가능발전 · 세계화와 평화 · 미래와 지속가능한 삶']]],
+['고1','cs',[['한국사1 · 수능 필수','근대 이전 한국사의 이해 · 근대 이전 한국사의 탐구 · 근대 국가 수립의 노력'],['한국사2 · 수능 필수','일제 식민 통치와 민족운동 · 대한민국의 발전 · 오늘날의 대한민국']]],
+['고2~3','',[['일반선택','세계시민과 지리 · 사회와 문화 · 세계사 · 현대사회와 윤리']]],
+['고2~3','el',[['진로선택','한국지리 탐구 · 도시의 미래 탐구 · 동아시아 역사 기행 · 정치 · 법과 사회 · 경제 · 윤리와 사상 · 인문학과 윤리 · 국제 관계의 이해'],['융합선택','여행지리 · 역사로 탐구하는 현대 세계 · 사회문제 탐구 · 금융과 경제생활 · 윤리문제 탐구 · 기후변화와 지속가능한 세계']]]];
+document.getElementById('road').innerHTML=R.map(([g,k,cs])=>`<div class="row"><b>${g}</b><div>${cs.map(([n,d])=>`<div class="cour ${k}">${n}<small>${d}</small></div>`).join('')}</div></div>`).join('');
+
+draw();fit();
+new ResizeObserver(()=>view()).observe(svg);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중고등 교과 개념 지도 모음</title>
+<meta name="claude:search" content="중학교 1학년부터 고등학교 3학년까지 수학, 과학, 사회, 영어, 국어 다섯 과목의 2022 개정 교육과정 개념 마인드맵을 모은 목차 페이지. 과목별 갈래와 2028 수능 범위를 한눈에 비교하고, 각 과목 지도로 바로 이동한다. 교과 로드맵 허브, 마인드맵 포스터 모음.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5d6470,#9aa3b2);--line:light-dark(#e3e5ea,#262b34);--csat:light-dark(#e2323b,#ff5961);--hero:light-dark(#16181d,#0b0c10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--hero);color:#fff;padding-block:40px 34px}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;letter-spacing:-.02em}
+header p{margin:12px 0 0;opacity:.85;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;padding-block:28px}
+a.card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#fff;border-radius:16px;padding:20px;min-height:250px;background:var(--c)}
+a.card:hover{filter:brightness(1.08)}a.card:focus-visible{outline:3px solid var(--csat);outline-offset:3px}
+a.card h2{margin:0;font-size:34px;font-weight:900;line-height:1}
+a.card .st{font-size:14px;opacity:.9}
+a.card .cs{margin-top:auto;background:rgba(255,255,255,.16);border-radius:10px;padding:10px 12px;font-size:14px}
+a.card .cs b{display:block;font-size:12px;opacity:.85;font-weight:500}
+a.card .go{font-weight:700;font-size:14px}
+h2.sec{font-size:clamp(22px,3vw,30px);font-weight:900;margin:10px 0 6px;line-height:1.15}
+.lead{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.rows{display:grid;gap:8px;padding-bottom:30px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.row b{font-size:18px;font-weight:900}
+.row span{display:inline-block;margin:2px 6px 2px 0;padding:4px 10px;border-radius:8px;font-size:14px;border:1px solid var(--line)}
+.row span.r{background:var(--csat);border-color:var(--csat);color:#fff;font-weight:700}
+a.guide{display:grid;gap:4px;margin-top:28px;padding:18px 20px;border-radius:16px;border:2px solid var(--ink);text-decoration:none;color:var(--ink)}a.guide b{font-size:22px;font-weight:900}a.guide span{color:var(--mute)}a.guide i{font-style:normal;font-weight:700;color:var(--csat)}a.guide:focus-visible{outline:3px solid var(--csat);outline-offset:3px}
+footer{color:var(--mute);font-size:13px;padding-block:10px 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>중1부터 수능까지,<br>교과 개념 지도 모음</h1>
+  <p>2022 개정 교육과정 기준으로 다섯 과목의 단원과 개념이 어떻게 이어지는지 마인드맵으로 그렸습니다. 과목을 눌러 지도를 여세요. 지도 안에서 단원을 누르면 핵심 개념과 앞뒤로 이어지는 단원이 함께 보입니다.</p>
+</div></header>
+<main class="wrap">
+  <a class="guide" href="guide/"><b>처음이라면 여기부터</b><span>지도로 숲을 보고, 교과서로 나무를 보는 노트 정리 공부법 · 겨울방학 복습·예습 계획</span><i>공부법 가이드 열기 →</i></a>
+  <div class="grid" id="grid"></div>
+  <h2 class="sec">2028 수능, 과목별로 어디서 나오나</h2>
+  <p class="lead">빨간 칸이 2028학년도 수능 출제 과목입니다. 영어와 국어는 평가원의 시행 기본계획(2027년 3월)이 나와야 확정되므로 예상으로 표시했습니다.</p>
+  <div class="rows" id="rows"></div>
+</main>
+<footer class="wrap">각 지도의 세부 개념 이름과 학년 배치는 교과서 출판사마다 다를 수 있습니다.</footer>
+<script>
+{
+const D=[
+['수학','#1d43b8','math/','4갈래 · 54단원 · 211개념','대수 · 미적분Ⅰ · 확률과 통계','2028 수능 범위',['공통수학1','공통수학2'],['대수','미적분Ⅰ','확률과 통계'],['미적분Ⅱ','기하']],
+['과학','#0b6b57','science/','5갈래 · 49단원 · 200개념','통합과학1 · 통합과학2','2028 수능 범위',['통합과학1','통합과학2'],[],['물리학','화학','생명과학','지구과학','진로선택 8과목']],
+['사회','#3b3486','social/','4갈래 · 62단원 · 209개념','통합사회1·2 + 한국사1·2(필수)','2028 수능 범위',['통합사회1','통합사회2','한국사1','한국사2'],[],['세계시민과 지리','사회와 문화','세계사','현대사회와 윤리','진로선택 9과목']],
+['영어','#1e5f74','english/','5갈래 · 40단계 · 148항목','영어Ⅰ · 영어Ⅱ','2028 수능 범위(예상)',['공통영어1','공통영어2'],['영어Ⅰ','영어Ⅱ'],['영어 독해와 작문','진로·융합선택']],
+['국어','#263f73','korean/','6갈래 · 41단계 · 140항목','화법과 언어 · 독서와 작문 · 문학','2028 수능 범위(예상)',['공통국어1','공통국어2'],['화법과 언어','독서와 작문','문학'],['진로·융합선택']]];
+document.getElementById('grid').innerHTML=D.map(([n,c,u,st,cs,lb])=>`<a class="card" href="${u}" style="--c:${c}"><h2>${n}</h2><span class="st">${st}</span><div class="cs"><b>${lb}</b>${cs}</div><span class="go">지도 열기 →</span></a>`).join('');
+const red=(n,a)=>n==='과학'||n==='사회';
+document.getElementById('rows').innerHTML=D.map(([n,,,,,,g1,g2,g3])=>`<div class="row"><b>${n}</b><div>${g1.map(x=>`<span class="${red(n)?'r':''}">고1 ${x}</span>`).join('')}${g2.map(x=>`<span class="r">고2 ${x}</span>`).join('')}${g3.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>

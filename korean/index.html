@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>중1부터 고3까지 국어 개념 지도</title>
+<meta name="claude:search" content="중학교 1학년부터 고등학교 3학년까지 2022 개정 교육과정 국어의 독서, 문학, 매체, 문법, 화법, 작문이 학년별로 어떻게 깊어지는지 한 장에 담은 마인드맵 포스터. 단계를 누르면 선수·후속 단계가 강조되고, 수능 국어 범위인 화법과 언어, 독서와 작문, 문학을 강조한다. 검색, 확대·이동을 지원하는 국어 로드맵, 학습 계통도.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1411);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5d6470,#9aa3b2);
+--line:light-dark(#e3e5ea,#252b28);--card:light-dark(#f2f4f3,#18201c);--pill:light-dark(#ffffff,#19211d);
+--hero:light-dark(#263f73,#1b2e57);--csat:light-dark(#e2323b,#ff5961);
+--P:light-dark(#2f62d9,#6f97ff);--C:light-dark(#c2410c,#ff8a4c);--L:light-dark(#178a3e,#4fd07a);--E:light-dark(#7a46cf,#ae87ff);--X:light-dark(#5b6470,#a3acb8);--M:light-dark(#b8326e,#f06aa5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fff}
+.wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;padding-block:22px 20px}
+h1{font-weight:900;font-size:clamp(28px,4.4vw,48px);line-height:1.05;margin:0;letter-spacing:-.02em}
+header p{margin:8px 0 0;opacity:.9;max-width:62ch}
+.stats{display:flex;gap:24px}
+.stats b{display:block;font-size:30px;font-weight:900;line-height:1}
+.stats span{font-size:13px;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:12px;border-bottom:1px solid var(--line)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button,input{font:inherit;color:inherit}
+.seg button,.tool button{min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--pill);border-radius:999px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.cs[aria-pressed=true]{background:var(--csat);border-color:var(--csat);color:#fff}
+button:focus-visible,input:focus-visible,g[tabindex]:focus-visible{outline:3px solid var(--csat);outline-offset:2px}
+.tool{display:flex;gap:6px;margin-left:auto;align-items:center}
+.tool button{width:40px;padding:0}
+#q{height:40px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:var(--pill);font-size:16px;width:190px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;border-bottom:1px solid var(--line)}
+#mapbox{position:relative;height:min(80vh,860px);min-height:460px;touch-action:none;cursor:grab}
+#mapbox.drag{cursor:grabbing}
+svg#map{width:100%;height:100%;display:block;user-select:none}
+.legend{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);background:color-mix(in srgb,var(--bg) 88%,transparent);padding:6px 10px;border-radius:10px;pointer-events:none}
+.legend i{display:inline-block;width:26px;height:15px;border-radius:4px;vertical-align:-3px;margin-right:5px}
+aside{border-left:1px solid var(--line);padding:18px;overflow:auto;max-height:min(80vh,860px)}
+aside h2{font-size:24px;line-height:1.15;margin:4px 0 6px;font-weight:900}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:6px;background:var(--card)}
+.tag.cs{background:var(--csat);color:#fff}
+aside ul{padding-left:18px;margin:8px 0 14px}
+aside h3{font-size:14px;color:var(--mute);margin:14px 0 6px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--pill);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;min-height:36px}
+.hint{color:var(--mute);font-size:14px}
+section{padding-block:34px}
+h2.sec{font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.road{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.row>b{font-size:18px;font-weight:900}
+.row>div{display:flex;flex-wrap:wrap;gap:8px}
+.cour{border-radius:10px;padding:10px 14px;background:var(--card);font-weight:700;font-size:15px;border:2px solid transparent}
+.cour small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.cour.cs{background:var(--csat);color:#fff}.cour.cs small{color:#ffe0e1}
+.cour.el{background:transparent;border:2px dashed var(--line)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.notes div{border-top:3px solid var(--ink);padding-top:10px}
+.notes h3{margin:0 0 4px;font-size:17px}
+.notes p{margin:0;color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:13px;padding-block:20px 40px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);max-height:none}.tool{margin-left:0}#q{width:150px}#mapbox{height:70vh}}
+@media(prefers-reduced-motion:no-preference){svg#map .n,svg#map path{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <a href="../" style="color:#fff;opacity:.85;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:10px">← 과목 지도 모음 · 공부법 가이드</a>
+    <h1>중1부터 고3까지,<br>국어 개념 지도</h1>
+    <p>2022 개정 교육과정 기준 · 국어의 여섯 영역인 독서, 문학, 매체, 문법, 화법, 작문이 중1에서 수능 과목까지 어떻게 깊어지는지 한 장에 담았습니다. 단계를 누르면 앞뒤 단계가 함께 켜집니다.</p>
+  </div>
+  <div class="stats"><div><b id="nU">–</b><span>학습 단계</span></div><div><b id="nC">–</b><span>핵심 내용</span></div><div><b>3</b><span>2028 수능 과목(예상)</span></div></div>
+</div></header>
+
+<div class="wrap bar">
+  <div class="seg" id="seg">
+    <button data-m="all" aria-pressed="true">전체</button>
+    <button data-m="mid" aria-pressed="false">중학교</button>
+    <button data-m="csat" class="cs" aria-pressed="false">수능 범위(예상)</button>
+    <button data-m="csatpre" class="cs" aria-pressed="false">수능 + 선수 단원</button>
+    <button data-m="gen" aria-pressed="false">고1 공통국어</button>
+    <button data-m="elec" aria-pressed="false">진로·융합선택</button>
+  </div>
+  <div class="tool">
+    <input id="q" type="search" placeholder="검색 (예: 음운 변동)" aria-label="개념 검색">
+    <button id="exp" title="개념 모두 펼치기/접기" aria-label="개념 모두 펼치기" aria-pressed="false">⇔</button>
+    <button id="zin" aria-label="확대">+</button>
+    <button id="zout" aria-label="축소">−</button>
+    <button id="fit" aria-label="전체 보기">⤢</button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="mapbox">
+    <svg id="map" role="img" aria-label="국어 개념 마인드맵: 가운데 국어에서 여섯 갈래로 뻗어 중1부터 고3 과목 단원과 핵심 개념이 학년 순으로 이어진다"></svg>
+    <div class="legend">
+      <span><i style="border:1.5px solid var(--mute)"></i>중학교</span>
+      <span><i style="background:var(--csat)"></i>2028 수능(예상)</span>
+      <span><i style="background:var(--card);border:1.5px solid var(--mute)"></i>고1 공통국어</span>
+      <span><i style="border:1.5px dashed var(--mute)"></i>진로·융합선택(수능 제외)</span>
+    </div>
+  </div>
+  <aside id="side" aria-live="polite">
+    <span class="tag">사용법</span>
+    <h2>단원을 눌러 보세요</h2>
+    <p class="hint">단계를 누르면 핵심 내용이 펼쳐지고, 먼저 익혀야 할 단계와 이어서 배울 단원이 점선 화살표로 연결됩니다. 끌어서 이동하고, 휠이나 + − 버튼으로 확대합니다.</p>
+    <h3>추천 보기</h3>
+    <div class="chips">
+      <button data-go="r6">수능 독서까지 가는 길</button>
+      <button data-go="g6">문법은 어디서부터?</button>
+      <button data-go="l6">고전 시가와 현대 소설</button>
+    </div>
+  </aside>
+</div>
+
+<section class="wrap">
+  <h2 class="sec">수능 국어는 고2 일반선택 세 과목, 매체는 빠진다</h2>
+  <p class="lead">2028학년도 수능부터 국어는 선택과목(화법과 작문, 언어와 매체)이 없어지고 모두 같은 문제를 풉니다. 출제 범위는 고2 일반선택 과목인 화법과 언어, 독서와 작문, 문학으로 예상되며, 평가원의 시행 기본계획으로 최종 확정됩니다. 매체는 융합선택 과목인 매체 의사소통으로 옮겨 가 수능에서 빠집니다.</p>
+  <div class="road" id="road"></div>
+  <div class="notes">
+    <div><h3>여섯 영역</h3><p>2022 개정 국어과는 듣기·말하기, 읽기, 쓰기, 문법, 문학에 '매체'를 더해 여섯 영역으로 짜였습니다. 이 지도의 여섯 갈래가 그 영역입니다.</p></div>
+    <div><h3>학년 배치는 교과서마다 다르다</h3><p>중학교 국어 성취기준은 1~3학년군으로 묶여 있습니다. 학년별 단계는 일반적인 교과서 순서를 따른 것이라 출판사마다 조금씩 다릅니다.</p></div>
+    <div><h3>지문 갈래로 보면</h3><p>수능 독서는 인문·예술, 사회·법·경제, 과학·기술 지문이 나오고, 문학은 고전 시가, 고전 소설, 현대시, 현대 소설, 극·수필이 섞여 나옵니다.</p></div>
+  </div>
+</section>
+<footer class="wrap">교육부 2022 개정 국어과 교육과정과 2028학년도 수능 개편안을 바탕으로 정리. 단계 구분과 세부 항목 이름은 교과서별 표현과 다를 수 있습니다.</footer>
+
+<script>
+{
+const C={m1:['중1','mid','중학교 1학년 국어'],m2:['중2','mid','중학교 2학년 국어'],m3:['중3','mid','중학교 3학년 국어'],c1:['공통1','gen','공통국어1 (고1 공통)'],c2:['공통2','gen','공통국어2 (고1 공통)'],hu:['화언','csat','화법과 언어 (일반선택)'],dc:['독작','csat','독서와 작문 (일반선택)'],mn:['문학','csat','문학 (일반선택)'],sv:['진로','elec','진로선택 과목'],sf:['융합','elec','융합선택 과목']};
+const S=[
+{k:'P',n:'독서',d:'읽기 · 비문학',side:1,u:[
+['r1','m1','읽기 과정과 전략','예측하며 읽기|내용 요약|목적에 맞는 읽기 방법',''],
+['r2','m2','설명·논증하는 글 읽기','설명 방법(정의·예시·비교·분류)|주장과 근거|논증 방법(귀납·연역·유추)','r1'],
+['r3','m3','비판적·통합적 읽기','관점과 형식 비교|타당성·신뢰성 평가|여러 글을 통합해 읽기','r2'],
+['r4','c1','사실적·추론적 읽기','독서의 목적과 전략|생략된 정보 추론|사회적 상호작용으로서의 읽기','r3'],
+['r5','c2','비판적·창의적 읽기','관점과 의도 평가|복합양식 텍스트 읽기|주제 통합적 읽기','r4'],
+['r6','dc','독서와 작문 · 독서','인문·예술 지문|사회·법·경제 지문|과학·기술 지문|정보 간 관계 파악|추론과 비판|주제 통합적 독서','r5'],
+['r7','sv','주제 탐구 독서','탐구 주제 정하기|자료 탐색과 선별|탐구 결과 나누기','r6']]},
+{k:'C',n:'문학',d:'시 · 소설 · 극 · 수필',side:1,u:[
+['l1','m1','문학의 갈래와 표현','비유와 상징|운율|시·소설·수필의 특성',''],
+['l2','m2','작품의 구성과 해석','소설의 구성 단계|갈등|시점|말하는 이와 보는 이','l1'],
+['l3','m3','문학의 수용과 맥락','사회·문화적 배경|해석의 다양성|재구성과 창작','l2'],
+['l4','c1','갈래별 형상화','갈래별 형상화 방법|작품과 맥락|주체적 감상','l3'],
+['l5','c2','한국 문학의 흐름','한국 문학의 전통과 계승|작품 비교|창작과 비평','l4'],
+['l6','mn','문학','고전 시가(향가·고려가요·시조·가사)|고전 소설|현대시|현대 소설|극·수필|한국 문학사의 흐름|외국 문학과의 관계','l5'],
+['l7','sv','문학과 영상','영상 서사의 특징|각색과 매체 전환|비평하며 감상하기','l6']]},
+{k:'M',n:'매체',d:'뉴스 · 광고 · 디지털',side:1,u:[
+['d1','m1','매체 자료 읽기','매체의 특성|정보의 신뢰성|광고와 뉴스의 비판적 수용',''],
+['d2','m2','매체로 표현하기','복합양식 자료 만들기|영상 제작|저작권과 정보 윤리','d1'],
+['d3','m3','디지털 매체 소통','소셜 미디어 소통|매체 비평|매체 문화와 공동체','d2'],
+['d4','c1','매체의 관점과 의도','매체 자료의 관점·의도 분석|매체 소통의 책임','d3'],
+['d5','c2','매체 콘텐츠 제작','목적에 맞는 콘텐츠 만들기|매체 비평과 개선','d4'],
+['d6','sf','매체 의사소통','매체 환경의 변화|매체 언어의 특성|매체 콘텐츠 생산과 공유','d5']]},
+{k:'L',n:'문법',d:'음운 · 단어 · 문장 · 담화',side:-1,u:[
+['g1','m1','언어의 본질과 음운','언어의 특성|자음과 모음 체계|음운 변동(비음화·유음화 등)',''],
+['g2','m2','단어와 품사','품사의 분류|단어의 짜임(단일어·복합어)|어휘의 체계와 양상','g1'],
+['g3','m3','문장과 담화','문장 성분|홑문장과 겹문장|높임·시간 표현|담화의 특성|한글 창제 원리','g2'],
+['g4','c1','음운 변동과 국어 규범','음운 변동의 원리|한글 맞춤법과 표준 발음|국어 문화','g3'],
+['g5','c2','문법 요소와 국어의 변화','높임·시제·피동·사동 표현|국어의 역사적 변화|언어 공동체','g4'],
+['g6','hu','화법과 언어 · 언어','음운 체계와 변동|형태소와 단어 형성|품사|문장 성분과 짜임|문법 요소|담화|중세 국어|국어 규범','g5'],
+['g7','sf','언어생활 탐구','언어 자료 탐구|사회 방언과 세대어|언어 정책','g6']]},
+{k:'E',n:'화법',d:'듣기 · 말하기',side:-1,u:[
+['s1','m1','대화와 발표','공감하며 대화하기|자료를 활용한 발표|청자 고려하기',''],
+['s2','m2','토의와 토론','토의 절차|토론의 논증 구성|반대 신문','s1'],
+['s3','m3','협상과 설득','협상의 절차|설득 전략(이성·감성·인성)|면담','s2'],
+['s4','c1','대화의 원리와 논증','대화의 원리|논증 평가|목적에 맞는 발표','s3'],
+['s5','c2','토론·협상과 공적 말하기','쟁점 중심 토론|협상의 전략|공적 말하기','s4'],
+['s6','hu','화법과 언어 · 화법','화법의 원리|대화와 관계|발표와 연설|토론과 협상|화법의 윤리','s5'],
+['s7','sv','직무 의사소통','직무 대화|회의와 보고|직무 문서 작성','s6']]},
+{k:'X',n:'작문',d:'쓰기 과정 · 목적별 글',side:-1,u:[
+['w1','m1','쓰기 과정','계획·내용 생성·조직|고쳐쓰기|설명하는 글',''],
+['w2','m2','주장하고 보고하는 글','근거 들어 주장하기|보고서 쓰기|인용과 출처','w1'],
+['w3','m3','목적에 맞는 글쓰기','건의하는 글|자기 성찰 글|매체 특성을 고려한 글','w2'],
+['w4','c1','설명·논증하는 글','설명·논증하는 글|자료 활용|쓰기 윤리','w3'],
+['w5','c2','사회적 소통으로서의 쓰기','정서 표현 글|협력적 쓰기|공동체 문제에 대한 글','w4'],
+['w6','dc','독서와 작문 · 작문','작문의 원리|정보 전달 글|설득하는 글|성찰·정서 표현 글|고쳐쓰기','w5 r5'],
+['w7','sf','독서 토론과 글쓰기','독서 토론|서평과 비평문|탐구 보고서','w6 r6']]}];
+
+const U={},post={};
+S.forEach(s=>s.u=s.u.map(([id,c,t,cs,p])=>{const o={id,c,t,cs:cs.split('|'),pre:p?p.split(' '):[],s};U[id]=o;return o}));
+Object.values(U).forEach(u=>u.pre.forEach(p=>(post[p]??=[]).push(u.id)));
+document.getElementById('nU').textContent=Object.keys(U).length;
+document.getElementById('nC').textContent=Object.values(U).reduce((a,u)=>a+u.cs.length,0);
+
+const walk=(id,map,set)=>{(map(id)||[]).forEach(x=>{if(!set.has(x)){set.add(x);walk(x,map,set)}});return set};
+const anc=id=>walk(id,i=>U[i].pre,new Set());
+const des=id=>walk(id,i=>post[i],new Set());
+const tier=u=>C[u.c][1];
+
+let mode='all',sel=null,allOpen=false,q='';const opened=new Set();
+const svg=document.getElementById('map'),box=document.getElementById('mapbox'),side=document.getElementById('side');
+const L={r:58,sx:190,sw:150,ux:390,uw:270,cx:710,uh:34,ch:21,gap:30};
+
+function focusSet(){
+  if(mode==='all')return null;
+  const f=new Set(),all=Object.values(U);
+  if(mode==='csat'||mode==='csatpre')all.filter(u=>tier(u)==='csat').forEach(u=>{f.add(u.id);if(mode==='csatpre')anc(u.id).forEach(x=>f.add(x))});
+  else all.filter(u=>tier(u)===mode).forEach(u=>f.add(u.id));
+  return f;
+}
+const match=u=>q&&(u.t.includes(q)||u.cs.some(c=>c.includes(q)));
+
+function draw(){
+  const ff=focusSet(),chain=sel?new Set([sel,...anc(sel),...des(sel)]):null;
+  const hit=q?new Set(Object.values(U).filter(match).map(u=>u.id)):null;
+  const lit=id=>(chain?chain.has(id):true)&&(ff?ff.has(id):true)&&(hit?hit.has(id):true);
+  const isOpen=u=>allOpen||opened.has(u.id)||(hit&&hit.has(u.id));
+  let out='',edges='';
+  for(const sd of[1,-1]){
+    const ss=S.filter(s=>s.side===sd);
+    let tot=0;ss.forEach(s=>{s.u.forEach(u=>{u.n=isOpen(u)?u.cs.length:0;u.h=Math.max(L.uh,u.n*L.ch)+8;tot+=u.h});tot+=L.gap});tot-=L.gap;
+    let y=-tot/2;
+    ss.forEach(s=>{
+      s.u.forEach(u=>{u.y=y+u.h/2;y+=u.h});
+      s.y=(s.u[0].y+s.u[s.u.length-1].y)/2;y+=L.gap;
+      const col=`var(--${s.k})`,sx=sd*L.sx,so=sd*(L.sx+L.sw),sl=s.u.some(u=>lit(u.id));
+      edges+=`<path d="M${sd*L.r},0 C${sd*L.sx*.6},0 ${sd*L.sx*.4},${s.y} ${sx},${s.y}" stroke="${col}" stroke-width="5" fill="none" opacity="${sl?1:.2}"/>`;
+      out+=`<g class="n" opacity="${sl?1:.25}"><rect x="${sd>0?sx:so}" y="${s.y-24}" width="${L.sw}" height="48" rx="24" fill="${col}"/><text x="${sx+sd*L.sw/2}" y="${s.y-2}" text-anchor="middle" fill="#fff" font-size="17" font-weight="900">${s.n}</text><text x="${sx+sd*L.sw/2}" y="${s.y+15}" text-anchor="middle" fill="#fff" font-size="11" opacity=".9">${s.d}</text></g>`;
+      s.u.forEach(u=>{
+        const on=lit(u.id),ux0=sd>0?L.ux:-L.ux-L.uw,t=tier(u);
+        edges+=`<path d="M${so},${s.y} C${sd*(L.sx+L.sw+60)},${s.y} ${sd*(L.ux-60)},${u.y} ${sd*L.ux},${u.y}" stroke="${col}" stroke-width="2.2" fill="none" opacity="${on?.9:.15}"/>`;
+        const bf=t==='csat'?'var(--csat)':t==='gen'?'var(--card)':'none',bt=t==='csat'?'#fff':'var(--ink)',dash=t==='elec'?' stroke-dasharray="4 3"':'';
+        const sw=u.id===sel?3:1.3,sc=u.id===sel?'var(--csat)':col;
+        out+=`<g class="n" tabindex="0" role="button" data-u="${u.id}" opacity="${on?1:.2}" style="cursor:pointer"><rect x="${ux0}" y="${u.y-15}" width="${L.uw}" height="30" rx="8" fill="var(--pill)" stroke="${sc}" stroke-width="${sw}"/><rect x="${ux0+5}" y="${u.y-10}" width="48" height="20" rx="5" fill="${bf}" stroke="${t==='csat'?'none':'var(--mute)'}"${dash}/><text x="${ux0+29}" y="${u.y+4.5}" text-anchor="middle" font-size="12" font-weight="700" fill="${bt}">${C[u.c][0]}</text><text x="${ux0+62}" y="${u.y+5}" font-size="14" font-weight="${t==='csat'?700:500}" fill="var(--ink)">${u.t}</text><text x="${ux0+L.uw-10}" y="${u.y+5}" text-anchor="end" font-size="13" fill="var(--mute)">${u.n?'−':'+'}</text></g>`;
+        if(u.n){const x0=sd*(L.ux+L.uw),cx=sd*L.cx;
+          u.cs.forEach((c,i)=>{const cy=u.y-(u.n-1)*L.ch/2+i*L.ch,h=q&&c.includes(q);
+            edges+=`<path d="M${x0},${u.y} C${x0+sd*40},${u.y} ${cx-sd*50},${cy} ${cx-sd*6},${cy}" stroke="${col}" stroke-width="1.2" fill="none" opacity="${on?.6:.12}"/>`;
+            out+=`<g class="n" opacity="${on?1:.2}"><circle cx="${cx}" cy="${cy}" r="3.5" fill="${col}"/><text x="${cx+sd*9}" y="${cy+4.5}" font-size="13" text-anchor="${sd>0?'start':'end'}" fill="${h?'var(--csat)':'var(--ink)'}" font-weight="${h?700:400}">${c}</text></g>`})}
+      });
+    });
+  }
+  let cross='';
+  if(sel){[...chain].forEach(id=>U[id].pre.forEach(p=>{
+    if(!chain.has(p))return;const a=U[p],b=U[id],sa=a.s.side,sb=b.s.side,ax=sa*(L.ux-2),bx=sb*(L.ux-2);
+    const k=sa*(L.ux-110-Math.min(60,Math.abs(a.y-b.y)/8));
+    cross+=`<path d="M${ax},${a.y} C${sa===sb?k:sa*(L.ux-160)},${a.y} ${sa===sb?k:sb*(L.ux-160)},${b.y} ${bx},${b.y}" stroke="var(--csat)" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#ar)"/>`}))}
+  svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--csat)"/></marker></defs>`+edges+cross+out+
+   `<g><circle r="${L.r}" fill="var(--ink)"/><text y="2" text-anchor="middle" fill="var(--bg)" font-size="24" font-weight="900">국어</text><text y="22" text-anchor="middle" fill="var(--bg)" font-size="11">중1 → 고3</text></g>`;
+  view();
+}
+
+let vb=null;
+function bounds(){const ys=Object.values(U).flatMap(u=>[u.y-u.h/2,u.y+u.h/2]);const anyOpen=Object.values(U).some(u=>u.n);const w=anyOpen?L.cx+230:L.ux+L.uw+20;return{x:-w,y:Math.min(...ys)-20,w:2*w,h:Math.max(...ys)-Math.min(...ys)+40}}
+function fit(){vb=bounds();view()}
+function view(){if(!vb)vb=bounds();svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+function scale(){return Math.max(vb.w/svg.clientWidth,vb.h/svg.clientHeight)}
+function zoom(f,px,py){const r=svg.getBoundingClientRect(),s=scale();px??=r.width/2;py??=r.height/2;
+  const cx=vb.x+vb.w/2+(px-r.width/2)*s,cy=vb.y+vb.h/2+(py-r.height/2)*s;
+  vb={x:cx-(cx-vb.x)*f,y:cy-(cy-vb.y)*f,w:vb.w*f,h:vb.h*f};view()}
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();zoom(e.deltaY>0?1.12:1/1.12,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+let dr=null,moved=false;
+svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};moved=false});
+window.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=true;box.classList.add('drag')}if(moved){const s=scale();vb.x=dr.vx-dx*s;vb.y=dr.vy-dy*s;view()}});
+window.addEventListener('pointerup',()=>{dr=null;box.classList.remove('drag')});
+document.getElementById('zin').onclick=()=>zoom(1/1.3);
+document.getElementById('zout').onclick=()=>zoom(1.3);
+document.getElementById('fit').onclick=fit;
+
+function pick(id){if(sel===id){sel=null;opened.delete(id)}else{sel=id;opened.add(id)}panel();draw()}
+svg.addEventListener('click',e=>{if(moved)return;const g=e.target.closest('[data-u]');if(g)pick(g.dataset.u);else if(sel){sel=null;panel();draw()}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('[data-u]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.u)}});
+
+const intro=side.innerHTML;
+const chip=id=>`<button data-go="${id}">${C[U[id].c][0]} · ${U[id].t}</button>`;
+function panel(){
+  if(!sel){side.innerHTML=intro;return}
+  const u=U[sel],t=tier(u),a=anc(sel).size,d=des(sel).size;
+  side.innerHTML=`<span class="tag ${t==='csat'?'cs':''}">${C[u.c][2]}${t==='csat'?' · 수능':''}</span><h2>${u.t}</h2><span class="hint">${u.s.n} 갈래</span>
+  <h3>핵심 내용</h3><ul>${u.cs.map(c=>`<li>${c}</li>`).join('')}</ul>
+  <h3>바로 앞 단원 (선수)</h3><div class="chips">${u.pre.map(chip).join('')||'<span class="hint">이 갈래의 출발점</span>'}</div>
+  <h3>바로 이어지는 단원 (후속)</h3><div class="chips">${(post[sel]||[]).map(chip).join('')||'<span class="hint">이 갈래의 끝</span>'}</div>
+  <p class="hint" style="margin-top:16px">연결된 단원 전체: 앞쪽 ${a}개, 뒤쪽 ${d}개</p>`;
+}
+side.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sel=null;pick(b.dataset.go)}});
+
+document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;
+  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const ex=document.getElementById('exp');
+ex.onclick=()=>{allOpen=!allOpen;ex.setAttribute('aria-pressed',allOpen);ex.setAttribute('aria-label',allOpen?'개념 모두 접기':'개념 모두 펼치기');draw();fit()};
+document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();draw()});
+
+const R=[
+['중1','',[['중학교 국어 1','읽기 전략 · 비유와 운율 · 매체 자료 · 언어와 음운 · 대화와 발표 · 쓰기 과정']]],
+['중2','',[['중학교 국어 2','설명·논증 글 · 소설 구성과 시점 · 매체 표현 · 품사와 단어 · 토의와 토론 · 주장하는 글']]],
+['중3','',[['중학교 국어 3','비판적 읽기 · 문학과 맥락 · 디지털 매체 · 문장과 담화 · 협상 · 목적별 글쓰기']]],
+['고1','',[['공통국어1','사실적·추론적 읽기 · 갈래별 형상화 · 음운 변동과 규범 · 논증 · 설명·논증 글'],['공통국어2','비판적·창의적 읽기 · 한국 문학의 흐름 · 문법 요소와 국어사 · 토론·협상 · 사회적 쓰기']]],
+['고2','cs',[['화법과 언어 · 수능(예상)','화법의 원리 · 음운·단어·문장·담화 · 중세 국어'],['독서와 작문 · 수능(예상)','갈래별 지문 독해 · 주제 통합 독서 · 목적별 작문'],['문학 · 수능(예상)','고전 시가·소설 · 현대시·소설 · 극·수필 · 문학사']]],
+['고2~3','el',[['진로선택','주제 탐구 독서 · 문학과 영상 · 직무 의사소통'],['융합선택','독서 토론과 글쓰기 · 매체 의사소통 · 언어생활 탐구']]]];
+document.getElementById('road').innerHTML=R.map(([g,k,cs])=>`<div class="row"><b>${g}</b><div>${cs.map(([n,d])=>`<div class="cour ${k}">${n}<small>${d}</small></div>`).join('')}</div></div>`).join('');
+
+draw();fit();
+new ResizeObserver(()=>view()).observe(svg);
+}
+</script>
+</body>
+</html>
